@@ -1,8 +1,9 @@
 %% =====================================================================
 %%  Shuvam Banerji Seal -- Three-Page Curriculum Vitae
-%%  Compact edition of Shuvam_Banerji_Seal_CV.tex: every item of the full CV,
-%%  projects and software as one-liners. Two flowing columns, 11pt.
-%%  Order: education, publications, honours first; skills and service last.
+%%  Compact edition of Shuvam_Banerji_Seal_CV.tex: every item of the full CV
+%%  in a short paragraph. Two flowing columns, 11pt, filled to all three pages.
+%%  Order: education, publications, honours first; skills, service and tutorials last.
+%%  Sections flow across pages; each entry is measured and kept whole.
 %% =====================================================================
 \documentclass[a4paper,11pt]{extarticle}
 \usepackage[T1]{fontenc}
@@ -49,28 +50,46 @@
 \titleformat{\section}{\large\bfseries\color{secblue}}{}{0em}{}%
   [\vspace{-0.45em}{\color{rulecolor}\rule{\linewidth}{0.5pt}}]
 \titlespacing{\section}{0pt}{0.7em}{0.3em}
-\newcommand{\sect}[1]{\Needspace{5\baselineskip}\section{#1}}
-
 \setlist{topsep=0pt,parsep=0pt,partopsep=0pt,itemsep=1pt,leftmargin=1em}
 
+%% ---- Keep an entry whole: typeset it once in a box to measure its height,
+%%      move to the next page only if that much space is not left, then
+%%      typeset it for real. Sections can flow; single entries never split.
+%%      Headings (\sect, \subhead) are held back and emitted together with
+%%      the first entry under them, so a heading is never stranded at the
+%%      foot of a page.
+\makeatletter
+\newsavebox{\measurebox}
+\newif\ifheadpending
+\newdimen\pendingheadht
+\def\pendinghead{}
+\newcommand{\sect}[1]{\par\g@addto@macro\pendinghead{\section{#1}}%
+  \global\advance\pendingheadht 30pt\global\headpendingtrue}
+\newcommand{\subhead}[1]{\par\g@addto@macro\pendinghead{\vspace{2pt}{\normalsize\bfseries #1}\par\vspace{2pt}}%
+  \global\advance\pendingheadht 17pt\global\headpendingtrue}
+\newcommand{\keeptogether}[1]{%
+  \par\setbox\measurebox=\vbox{#1}%
+  \Needspace{\dimexpr\ht\measurebox+\dp\measurebox+\pendingheadht\relax}%
+  \ifheadpending\pendinghead\global\headpendingfalse
+    \gdef\pendinghead{}\global\pendingheadht=0pt\fi
+  #1}
+\makeatother
+
 %% ---- Entry macros ----
-\newcommand{\entry}[3]{%
-  \Needspace{4\baselineskip}%
-  {\normalsize\textbf{#1}}\hfill{\small\itshape\textcolor{mutedtext}{#2}}\\[0.04em]
-  {\small #3}\par\vspace{4pt}%
-}
-\newcommand{\entryv}[4]{%
-  \Needspace{5\baselineskip}%
-  {\normalsize\textbf{#1}}\hfill{\small\itshape\textcolor{mutedtext}{#2}}\\[0.04em]
+\newcommand{\entry}[3]{\keeptogether{%
+  {\normalsize\textbf{#1}}\hfill\penalty0\hspace*{\fill}{\small\itshape\textcolor{mutedtext}{#2}}\\[0.04em]
+  {\small #3}\par}\vspace{4pt}}
+\newcommand{\entryv}[4]{\keeptogether{%
+  {\normalsize\textbf{#1}}\hfill\penalty0\hspace*{\fill}{\small\itshape\textcolor{mutedtext}{#2}}\\[0.04em]
   {\small\itshape\textcolor{mutedtext}{#3}}\\[0.04em]
-  {\small #4}\par\vspace{4pt}%
-}
-\newcommand{\eduentry}[4]{%
-  {\normalsize\textbf{#1}}\hfill{\small\itshape\textcolor{mutedtext}{#2}}\\[0.04em]
-  {\small\itshape #3}\hfill{\small #4}\par\vspace{4pt}%
-}
-\newcommand{\proj}[3]{\Needspace{3\baselineskip}{\small\textbf{#1}~{\itshape\textcolor{mutedtext}{(#2)}}.\ #3}\par\vspace{3.2pt}}
-\newcommand{\subhead}[1]{\Needspace{4\baselineskip}\vspace{2pt}{\normalsize\bfseries #1}\par\vspace{2pt}}
+  {\small #4}\par}\vspace{4pt}}
+\newcommand{\eduentry}[4]{\keeptogether{%
+  {\normalsize\textbf{#1}}\hfill\penalty0\hspace*{\fill}{\small\itshape\textcolor{mutedtext}{#2}}\\[0.04em]
+  {\small\itshape #3}\hfill{\small #4}\par}\vspace{4pt}}
+\newcommand{\proj}[3]{\keeptogether{%
+  {\small\textbf{#1}~{\itshape\textcolor{mutedtext}{(#2)}}.\ #3}\par}\vspace{3.2pt}}
+\newcommand{\skill}[2]{\keeptogether{{\small\textbf{#1:} #2}\par}\vspace{2.6pt}}
+\newcommand{\note}[1]{\keeptogether{{\small #1}\par}\vspace{3.2pt}}
 
 \begin{document}
 \color{darktext}
@@ -92,13 +111,13 @@
   }
 \end{center}
 \vspace{0.2em}
-{\small\textbf{Research interests:} DFT and electronic structure (Quantum ESPRESSO, Gaussian) $\cdot$ molecular dynamics (LAMMPS) $\cdot$ machine learning for the physical and life sciences (transformers, mixture-of-experts) $\cdot$ RNA structure prediction $\cdot$ information retrieval and RAG $\cdot$ formal verification in Lean 4 $\cdot$ AI safety and evaluation $\cdot$ information theory.}
+{\small\textbf{Research interests:} electronic structure and molecular simulation (DFT, MD, structure search) $\cdot$ machine learning for the physical and life sciences, notably RNA structure prediction $\cdot$ information retrieval and RAG $\cdot$ LLM evaluation and AI safety (sycophancy, LLM-as-a-Judge) $\cdot$ machine-checked mathematics in Lean~4 $\cdot$ information-theoretic structure of biological sequences.}
 \vspace{0.1em}
 
 %% =====================================================================
 %%  LEFT STREAM:  education, publications, thesis, experience, software,
 %%                datasets, tutorials, skills
-%%  RIGHT STREAM: honours, ventures, projects, service, leadership, work
+%%  RIGHT STREAM: honours, ventures, projects, leadership, service, work
 %% =====================================================================
 \columnratio{0.51}
 \begin{paracol}{2}
@@ -110,83 +129,68 @@
 
 \eduentry{University of Calcutta}{2021--2022}{B.Sc.\ Honours in Physics (first year only)}{CGPA 8.308/10}
 
-{\small\textbf{Jodhpur Park Boys' High School} (WBCHSE), Higher Secondary in Physics, Maths, Chemistry and Computer Science, 83\% (2021)~$\cdot$~\textbf{The New Horizon High School} (WBBSE), Secondary, 83.75\% (2019)}
+\eduentry{Jodhpur Park Boys' High School}{2019--2021}{Higher Secondary, PCM and Computer Science (WBCHSE)}{83\%}
+
+\eduentry{The New Horizon High School}{2019}{Secondary, English medium (WBBSE)}{83.75\%}
 
 \sect{Publications}
 
-\subhead{Published}
-
-\entry{AgriIR: A Scalable Framework for Domain-Specific Knowledge Retrieval}{ECIR 2026}{%
-\textbf{S. Banerji Seal}, A.~Poddar, A.~Mishra, D.~Roy. Configurable six-stage RAG with deterministic citations, hybrid BM25 plus dense retrieval, FAISS and Ollama-served LLMs (IR for Good track). \href{https://doi.org/10.1007/978-3-032-21324-2_37}{DOI}~$\cdot$~\href{https://arxiv.org/abs/2604.16353}{arXiv}~$\cdot$~\href{https://github.com/Shuvam-Banerji-Seal/AgriIR}{Code}}
+\entry{AgriIR: A Scalable Framework for Domain-Specific Knowledge Retrieval}{ECIR 2026, IR for Good}{%
+\textbf{S. Banerji Seal}, A.~Poddar, A.~Mishra, D.~Roy. Configurable six-stage RAG framework for agricultural knowledge access in developing regions: deterministic citations, hybrid BM25 plus dense retrieval, domain-specific agents, FAISS and Ollama-served open-weight LLMs; released with a 15,247-entry open dataset. \href{https://doi.org/10.1007/978-3-032-21324-2_37}{DOI}~$\cdot$~\href{https://arxiv.org/abs/2604.16353}{arXiv}~$\cdot$~\href{https://github.com/Shuvam-Banerji-Seal/AgriIR}{Code}}
 
 \entry{Hierarchical Opinion Classification using Large Language Models}{FIRE 2025 Working Notes}{%
-\textbf{S. Banerji Seal}, A.~Mishra, U.~Ghosh. Parameter-efficient Gemma fine-tuning with a class-weighted two-layer head over a three-level hierarchy. \href{https://ceur-ws.org/Vol-4173/T10-3.pdf}{Paper}}
+\textbf{S. Banerji Seal}, A.~Mishra, U.~Ghosh. Parameter-efficient fine-tuning of Gemma-1B, updating only the final transformer block, normalisation and output layers, with a custom two-layer classification head and class-weighted cross-entropy against class imbalance; the three-level opinion hierarchy recast as an 8-class flat scheme, comparing selective fine-tuning with instruction-tuning under compute constraints. \href{https://ceur-ws.org/Vol-4173/T10-3.pdf}{Paper}}
 
-\entry{IISERK@ToT 2024: Query Reformulation and Layered Retrieval for Tip-of-the-Tongue Items}{TREC 2024 Proceedings}{%
-\textbf{S. Banerji Seal}, S.~Adhikary, S.~Sar, D.~Roy. Four-step query reformulation with two-layer BM25; Recall@1000 of 0.8067. \href{https://trec.nist.gov/pubs/trec33/papers/IISER-K.tot.pdf}{Paper}}
+\entry{IISERK@ToT 2024: Query Reformulation and Layered Retrieval for Tip-of-the-Tongue Items}{TREC~2024}{%
+S.~Adhikary$^{*}$, \textbf{S. Banerji Seal}$^{*}$, S.~Sar, D.~Roy ($^{*}$equal contribution). Known-item retrieval for searchers who cannot recall exact identifiers, in the Tip-of-the-Tongue track: four-step query reformulation with two-layer retrieval (tuned BM25 plus LLM query enhancement); the two-layer approach performed best, with Recall@1000 of 0.8067 and improved NDCG. \href{https://trec.nist.gov/pubs/trec33/papers/IISER-K.tot.pdf}{Paper}}
 
-\subhead{Under review and to be submitted}
+\sect{Master's Thesis (Ongoing)}
 
-\entry{SycoLex: A Cross-Jurisdictional Benchmark for Sycophancy in Legal Case Reasoning}{CIKM 2026}{%
-\textbf{S. Banerji Seal} et al. Resource track: 1,954 cases, three jurisdictions, five LLMs, judge and expert annotations. Under review.}
+\proj{Part I: Gray-Code and Karnaugh-Map Structure of Nucleic-Acid and Protein Sequences, in Lean~4}{2026--present}{DNA, RNA and protein sequences encoded in binary space on Gray-code orderings and Karnaugh maps, so that map adjacency is a single-symbol mutation; testing whether the induced symmetries and distances predict codon degeneracy, mutation neighbourhoods and amino-acid physicochemical classes. Every theorem to be machine-checked in \textbf{Lean 4} (Mathlib), giving fully rigorous proofs that the combinatorial formulation matches real genomic sequences.}
 
-\entry{Computational Modeling of [VO(SALIEP)(DTP)] as a Water-Reducing Catalyst}{To be submitted}{%
-\textbf{S. Banerji Seal}, guided by Dr.~S.~Roy. Gaussian DFT (B3LYP): orbital energies, transition states, reaction pathways.}
-
-\Needspace{12\baselineskip}\sect{Master's Thesis (Ongoing)}
-
-\proj{Gray-Code and Karnaugh-Map Structure of Nucleic-Acid and Protein Sequences, in Lean~4}{2026--present}{Binary encodings of DNA, RNA and protein sequences on Gray-code orderings and Karnaugh maps; every theorem to be machine-checked in \textbf{Lean 4} (Mathlib).}
-
-\proj{A Transformer Mixture-of-Experts Model for RNA / Nucleic-Acid Structure Prediction}{2026--present}{Sparse \textbf{MoE transformer} routing helices, loops and pseudoknots to specialised experts, with geometry-aware attention.}
+\proj{Part II: A Transformer Mixture-of-Experts Model for RNA / Nucleic-Acid Structure Prediction}{2026--present}{Sparse \textbf{MoE transformer} for RNA secondary and tertiary structure that routes helices, loops and pseudoknots to specialised experts at a fixed inference budget. End-to-end pipeline: nucleotide tokenisation, evolutionary (MSA) features, geometry-aware attention, distance-map and torsion-angle heads, and structure-quality losses; multi-GPU, mixed-precision training on public RNA benchmarks, with ablations of routing strategies and expert counts.}
 
 \sect{Research \& Industrial Experience}
 
-\proj{Hybrid RAG for Verifiable Answer Synthesis}{Jul 2025}{Guided by Dr.~Dwaipayan Roy: OCR, FAISS with Qwen3-4B embeddings, dense plus BM25 fused by RRF, inline citations.}
+\proj{Hybrid RAG for Verifiable Answer Synthesis}{Jul 2025}{Guided by \href{https://dwaipayanroy.github.io/}{Dr.~Dwaipayan Roy}, IISER Kolkata: Selenium crawling and OCR (PyMuPDF, EasyOCR), metadata-aware chunking, Qwen3-4B embeddings in FAISS, dense plus BM25 retrieval fused by RRF, hypothetical-answer query refinement, and inline citations in Streamlit.}
 
-\proj{Advanced Retrieval for TREC Tip-of-the-Tongue}{2024}{Guided by \href{https://dwaipayanroy.github.io/}{Dr.~Dwaipayan Roy}: Lucene layered BM25 with LLM query expansion; parity with modified DPR.}
+\proj{Advanced Retrieval for TREC Tip-of-the-Tongue}{2024}{Guided by Dr.~Dwaipayan Roy: layered BM25 in Lucene (Java) with dynamic search-domain contraction, plus LLM query expansion via multi-shot and chain-of-thought prompting; on par with modified DPR.}
 
-\proj{Research Intern, HistoXai (Astroloop Technologies), Bangalore}{May--Jul 2025}{Compared 30+ open-source histopathology quality-assessment frameworks (HistoQC, GrandQC) for model integration.}
+\proj{Research Intern, HistoXai (Astroloop Technologies), Bangalore}{May--Jul 2025}{Compared 30+ open-source histopathology slide-QC frameworks (HistoQC, PathProfiler, GrandQC, HistoROI, FASTPathology): architectures, datasets, metrics and limitations. Python, OpenCV, PyTorch, scikit-learn.}
 
 \sect{Flagship Open-Source Software}
 
-\proj{Molecule3D / LAMMPS Web GUI \href{https://github.com/Shuvam-Banerji-Seal/lammps-web-gui}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/lammps-web-gui/}{\faGlobe}}{2026--present}{MIT-licensed, fully client-side LAMMPS workbench: drag-and-drop script builder (186 commands), compiler helper, 3D viewer with RDF, MSD and density analysis (143 tests).}
+\proj{Molecule3D / LAMMPS Web GUI \href{https://github.com/Shuvam-Banerji-Seal/lammps-web-gui}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/lammps-web-gui/}{\faGlobe}}{2026--present}{MIT-licensed LAMMPS workbench that runs entirely in the browser: a drag-and-drop script builder over 186 commands, a compiler helper for 27 CMake build options, and a 3D viewer for data, XYZ, PDB, CIF and dump trajectories with playback, MP4/WebM recording, distance, angle and dihedral measurement, and PBC-aware RDF, MSD and density analysis. Round-trips existing \texttt{in.*} scripts into an editable flowchart and exports SVG/PNG pipeline diagrams; all state stays local, nothing is uploaded. TypeScript, React, Three.js, WebGL, Vite; 143 tests, CI/CD.}
 
-\proj{IISERKonnect \href{https://shuvam-banerji-seal.github.io/iiserkonnect-website/}{\faGlobe}}{2026--present}{Android (Kotlin) and web super-app for the IISER Kolkata intranet (courses, attendance, mess, grades). Built solo; \textbf{2,000+ users} in campus-wide testing.}
+\proj{IISERKonnect}{2026--present}{Android (Kotlin, Compose) and web super-app for the IISER Kolkata intranet: courses, files, deadlines and attendance, mess, academic calendar, grade cards, previous-year questions, notices, library, ePrints and VoIP directory. Hand-written HTML parsers (Jsoup, \texttt{DOMParser}) with captcha-backed logins and per-session cookie jars behind a campus-only allow-list; serverless, DTLS-encrypted WebRTC chat. Built solo; \textbf{2,000+ users} in campus-wide testing.}
 
-\proj{Introduction to Molecular Simulation \href{https://github.com/Shuvam-Banerji-Seal/introduction-to-molecular-simulation}{\faGithub}}{2026}{Most-starred repository. Beginner course from statistical mechanics and force fields to MD observables.}
+\proj{Introduction to Molecular Simulation \href{https://github.com/Shuvam-Banerji-Seal/introduction-to-molecular-simulation}{\faGithub}}{2026}{Most-starred repository: a beginner course from statistical mechanics and force fields through integrators, thermostats and barostats versus Monte Carlo and NVE/NVT/NPT ensembles to MD observables (RDF, MSD, VACF, free energy), with reproducible LAMMPS runs.}
 
-\proj{DFT Notes \href{https://github.com/Shuvam-Banerji-Seal/DFT-notes}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/DFT-notes/}{\faGlobe}}{2026}{Open notes from Hartree--Fock to Kohn--Sham and exchange-correlation functionals, with runnable Python.}
+\proj{DFT Notes \href{https://github.com/Shuvam-Banerji-Seal/DFT-notes}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/DFT-notes/}{\faGlobe}}{2026}{Open notes from Hartree--Fock and the Hohenberg--Kohn theorems to Kohn--Sham and exchange-correlation functionals, with runnable Python.}
 
-\proj{Fernholz Stochastic Portfolio Theory Library \href{https://github.com/XAheli/Fernholz-SPT}{\faGithub}}{ongoing}{Diversity-weighted portfolios and relative arbitrage via stochastic calculus.}
+\proj{Fernholz Stochastic Portfolio Theory Library \href{https://github.com/XAheli/Fernholz-SPT}{\faGithub}}{ongoing}{Diversity-weighted portfolios and relative arbitrage via stochastic calculus and continuous semimartingales.}
 
 \sect{Open Datasets Released}
 
-\proj{SycoLex \href{https://huggingface.co/datasets/ShuvBan/SycoLex}{\faDatabase}}{CC-BY-4.0}{1,954 real legal cases (US Supreme Court, Indian Supreme Court, Indian Consumer Courts) with prompt variants, five LLM response sets and annotations; FIRE 2026 SYCO PHANCY resource.}
+\proj{SycoLex \href{https://huggingface.co/datasets/ShuvBan/SycoLex}{\faDatabase}}{CC-BY-4.0}{1,954 legal cases: US Supreme Court (300), Indian Supreme Court (1,500), Indian Consumer Courts (154); prompt variants, five LLM response sets and annotations. FIRE 2026 SYCO PHANCY resource.}
 
-\proj{AgriIR\_dataset \href{https://huggingface.co/datasets/ShuvBan/AgriIR_dataset}{\faDatabase}}{CC-BY-4.0}{15,247 curated Indian agricultural knowledge entries with quality scores and domain metadata.}
+\proj{AgriIR\_dataset \href{https://huggingface.co/datasets/ShuvBan/AgriIR_dataset}{\faDatabase}}{CC-BY-4.0}{15,247 curated Indian agricultural entries with quality scores and metadata (crops, soils, regions, farming practices).}
 
-\sect{Tutorials Developed}
+\sect{Technical Skills}
 
-\proj{Complete C Programming Course \href{https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners}{\faGithub}}{2025}{20 modules from fundamentals to network programming, ML and GTK4.}
-
-\proj{Python Course for Beginners \href{https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners}{\faGithub}}{2025}{Core Python through local LLM deployment, with notebooks and projects.}
-
-\proj{Shaders for Beginners \href{https://github.com/Shuvam-Banerji-Seal/shaders-for-beginners}{\faGithub}}{2026}{11 lessons on GLSL, the graphics pipeline and Vulkan, with 15+ worked shaders.}
-
-\proj{CH4114 Molecular Simulation Tutorials \href{https://github.com/Shuvam-Banerji-Seal/CH4114_Molecular_Simulation_Tutorials}{\faGithub}}{2026}{Git, project organisation and \texttt{uv} environments for reproducible simulation work.}
-
-\Needspace{34\baselineskip}\sect{Technical Skills}
-{\small
-\textbf{Computational Chemistry \& Materials:} Density Functional Theory (DFT); \textbf{Quantum ESPRESSO} (plane-wave / pseudopotential SCF, relaxation, band structure, DOS, phonons); Gaussian (B3LYP, transition states); ORCA; VASP; Molecular Dynamics (LAMMPS, GROMACS, VMD, OVITO); force fields (AIREBO, ReaxFF, EAM, Lennard-Jones); Monte Carlo; RDF, MSD and free-energy analysis; HPC and parallel computing (OpenMP, MPI)\\[3pt]
-\textbf{Machine Learning \& Deep Learning:} PyTorch, TensorFlow, transformers, mixture-of-experts, parameter-efficient fine-tuning (LoRA/QLoRA), distributed and mixed-precision training, Gaussian process regression, XGBoost, scikit-learn\\[3pt]
-\textbf{LLMs, RAG \& Agentic AI:} retrieval-augmented generation, hybrid dense and sparse retrieval, FAISS, ChromaDB, LangChain, Ollama, vLLM, Hugging Face Transformers and Datasets, prompt engineering, autonomous agents, LLM-as-a-Judge, sycophancy and bias evaluation, AI safety; Qwen, Gemma, DeepSeek, LLaMA\\[3pt]
-\textbf{Information Retrieval:} Apache Lucene, BM25, Reciprocal Rank Fusion, query reformulation and expansion, evaluation (Recall@k, NDCG)\\[3pt]
-\textbf{Bioinformatics \& Formal Methods:} RNA and protein structure prediction, sequence analysis, PyMOL, ChimeraX, AutoDock Vina; Lean 4 and Mathlib, machine-checked theorem proving\\[3pt]
-\textbf{Languages:} Python, C/C++, Kotlin, TypeScript/JavaScript, Java, Rust, Fortran, Lean 4, Bash, SQL\\[3pt]
-\textbf{Web, Mobile \& Systems:} React, Three.js / React Three Fiber, WebGL and GLSL, Vite, Django, Flask, Node.js, WebRTC, PostgreSQL, MongoDB, SQLite3, Git, GitHub Actions (CI/CD), Docker, CMake, Linux, CUDA; Android (Kotlin), Jetpack Compose, Coroutines, Room, Jsoup; GTK4 in C, Qt in C++\\[3pt]
-\textbf{Instrumentation:} UV-Vis, ATR-FTIR, TGA, DSC, XRD, GC-MS, SEM, TEM, AFM, fluorimeter\\[3pt]
-\textbf{Other:} \LaTeX, Beamer, Marp, Figma, technical writing
-}
+\skill{Computational Chemistry \& Materials}{Density Functional Theory (DFT); \textbf{Quantum ESPRESSO} (plane-wave / pseudopotential SCF, relaxation, band structure, DOS, phonons); Gaussian (B3LYP, basis sets, transition-state search); ORCA; VASP workflows; exchange-correlation functionals; molecular dynamics (LAMMPS, GROMACS, VMD, OVITO); force fields (AIREBO, ReaxFF, EAM, Lennard-Jones); Monte Carlo; RDF, MSD and free-energy analysis}
+\skill{Machine Learning \& Deep Learning}{PyTorch, TensorFlow, transformers, attention mechanisms, mixture-of-experts, parameter-efficient fine-tuning (LoRA/QLoRA), distributed and mixed-precision training, Gaussian process regression, XGBoost, scikit-learn, model evaluation and ablation studies}
+\skill{LLMs, RAG \& Agentic AI}{retrieval-augmented generation, hybrid dense and sparse retrieval, FAISS, ChromaDB, LangChain, Ollama, vLLM, Hugging Face (Transformers, Datasets, Hub), prompt engineering (multi-shot, chain-of-thought), autonomous agents, LLM-as-a-Judge, sycophancy and bias evaluation, AI safety; Qwen, Gemma, DeepSeek, LLaMA, Nomic embeddings, Mistral-OCR, Indic-Conformer}
+\skill{Information Retrieval}{Apache Lucene, BM25, Reciprocal Rank Fusion, query reformulation and expansion, evaluation (Recall@k, NDCG)}
+\skill{Structural Biology \& Bioinformatics}{RNA and protein structure prediction, RNA secondary and tertiary structure, sequence analysis (DNA, RNA, protein), genomic data analysis, PyMOL, ChimeraX, molecular docking (AutoDock Vina, PyDock)}
+\skill{Formal Methods}{Lean 4 and Mathlib, machine-checked theorem proving, formal verification, Boolean algebra and Gray codes, combinatorics on words}
+\skill{Languages}{Python, C/C++, Kotlin, TypeScript/JavaScript, Java, Rust, Fortran, Lean 4, Bash, SQL}
+\skill{Python Libraries}{NumPy, SciPy, Pandas, Matplotlib, Plotly, ASE, MDAnalysis, OpenCV; NLTK, spaCy, Selenium, BeautifulSoup, PyMuPDF, EasyOCR, Streamlit, Manim}
+\skill{HPC \& Infrastructure}{parallel computing (OpenMP, MPI, CUDA), server and cluster handling, SLURM-style job submission, Linux (Arch, Ubuntu), shell and systemd, SSH}
+\skill{Web \& Development}{HTML/CSS/JavaScript, React, Three.js / React Three Fiber, WebGL and GLSL, Vite, Django, Flask, Node.js, REST APIs, WebRTC; PostgreSQL, MongoDB, MySQL, SQLite3; Git, GitHub Actions (CI/CD), Docker, CMake, Make, Vitest, Playwright}
+\skill{Mobile \& GUI}{Android (Kotlin), Jetpack Compose, Coroutines and Flow, Room, OkHttp, Jsoup; GTK4 in C, Qt in C++, Glade, Tkinter}
+\skill{Instrumentation}{UV-Vis, ATR-FTIR, TGA, DSC, XRD, GC-MS, SEM, TEM, AFM, fluorimeter}
+\skill{Other}{\LaTeX, Beamer, Marp, Figma, technical writing}
 
 \switchcolumn
 
@@ -195,73 +199,65 @@
 
 \subhead{Hackathons}
 
-\proj{UIDAI Data Hackathon 2026 -- 1st Prize \href{https://event.data.gov.in/challenge/uidai-data-hackathon-2026/}{\faGlobe}}{Jan--May 2026}{\mbox{INR 200,000}; 1st of 5,000+ submissions (nearly 15,000 registered teams). Aadhaar enrolment and biometric-update patterns by region and demographic.}
+\proj{UIDAI Data Hackathon 2026 -- 1st Prize \href{https://event.data.gov.in/challenge/uidai-data-hackathon-2026/}{\faGlobe}}{Jan--May 2026}{UIDAI, NIC and MeitY; \mbox{INR 200,000}. Won among 5,000+ submissions from nearly 15,000 registered teams. Team from IISER Kolkata and IEM Kolkata: Aadhaar enrolment and biometric-update patterns by region, state and demographic group, with service-delivery recommendations. Press: \href{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168}{PIB}~$\cdot$~\href{https://uidai.gov.in/en/media-resources/media/aadhaar-in-prints/19821-uidai-data-hackathon-2026-showcases-data-driven-innovations-for-inclusive-governance.html}{UIDAI}~$\cdot$~\href{https://www.tribuneindia.com/news/business/uidai-data-hackathon-2026-highlights-student-led-digital-identity-innovations/}{The Tribune}.}
 
-\proj{\href{https://capitalone.hackerearth.com/}{Capital One Launchpad} -- Top 14 of 5,073 teams \href{https://github.com/Shuvam-Banerji-Seal/Answering_Agriculture}{\faGithub}}{2025}{IndicAgri, a multi-modal RAG advisor for Indian agriculture in 20+ languages.}
+\proj{\href{https://capitalone.hackerearth.com/}{Capital One Launchpad} -- Top 14 of 5,073 teams \href{https://github.com/Shuvam-Banerji-Seal/Answering_Agriculture}{\faGithub}}{2025}{IndicAgri: agentic, multi-modal RAG advisor for Indian agriculture in 20+ languages with cited answers (Gemma, DeepSeek), over a 15k+ document corpus from an autonomous curation pipeline.}
 
-\proj{\href{https://statuscode-1.devfolio.co/}{StatusCode1} -- 1st Rank, GIAN Track \href{https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents}{\faGithub}}{2024}{IIIT Kalyani. Natural-language search over \href{https://gian.org/abandoned-us-patents/}{GIAN's abandoned US patents} with Nomic embeddings.}
+\proj{\href{https://statuscode-1.devfolio.co/}{StatusCode1} -- 1st Rank, GIAN Track \href{https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents}{\faGithub}}{2024}{IIIT Kalyani. Natural-language search over \href{https://gian.org/abandoned-us-patents/}{GIAN's abandoned US patents} with Nomic embeddings, on data from a Selenium scraper.}
 
-\proj{\href{https://statuscode0.devfolio.co/}{StatusCode0} -- 1st Rank, MATLAB Track}{2023}{IIIT Kalyani.}
+\proj{\href{https://statuscode0.devfolio.co/}{StatusCode0} -- 1st Rank, MATLAB Track}{2023}{IIIT Kalyani; domestic-waste data-analysis tool.}
 
-\proj{Smart India Hackathon}{2024}{Proposals: court-case retrieval (RAG); air-quality mapping.}
+\proj{Smart India Hackathon -- Participant}{2024}{Proposals: court-case retrieval (RAG); air-quality mapping.}
 
 \subhead{Competitions, Examinations \& Honours}
 
-\proj{ChemEnigma -- 1st Rank}{2025}{72-hour chemistry contest, IISc Bangalore.}
+\proj{ChemEnigma -- 1st Rank}{2025}{72-hour theory, experiment and presentation contest, IISc Bangalore.}
 
 \proj{All Bengal Chemistry Quiz -- Second Runner-up}{2025}{Presidency University.}
 
-\proj{Mimansa -- Zonal Topper}{2024}{Maths, IISER Pune.}
+\proj{Mimansa -- Zonal Topper}{2024}{Mathematics, IISER Pune.}
 
-\proj{NAEST -- Zonal Runner-up}{2023}{National Anveshika Experimental Skill Test, IIT Kanpur and Shiksha Sopan.}
+\proj{NAEST -- Zonal Runner-up}{2023}{National Anveshika Experimental Skill Test, IIT Kanpur and Shiksha Sopan; \href{https://github.com/Shuvam-Banerji-Seal/NAEST_Sample_Experiments}{experiments} built from household items.}
 
 \proj{JEE Main and Advanced, IAT, WBJEE}{2022}{Top 0.1\%, 0.06\% and 0.05\% respectively.}
 
 \proj{Reliance Foundation Undergraduate Scholar}{2023}{Top 5,000 nationally in the RF-UG aptitude test.}
 
-\proj{Best Young Scientist Speaker}{2019}{Nanotechnology, World Science Conference, Jadavpur University.}
+\proj{Best Young Scientist Speaker on Nanotechnology}{2019}{World Science Conference, Jadavpur University.}
 
 \sect{Entrepreneurial Ventures}
 
-{\small Both funded by \textbf{MeitY Startup Hub (GENESIS)} and incubated at the RISE Foundation, IISER Kolkata; DPIIT registration in progress, shipping by 2027.}\par\vspace{3.2pt}
+\note{Both funded by \textbf{MeitY Startup Hub (GENESIS)} and incubated at the RISE Foundation, IISER Kolkata; DPIIT registration in progress, shipping by 2027.}
 
 \proj{Co-Founder \& Lead Developer, iFiNN \href{https://synapse-iiserk.github.io/}{\faGlobe}}{2025--present}{AI-fintech startup: ML-driven trading alerts for stocks, crypto and mutual funds.}
 
 \proj{Co-Founder \& CTO, UnderWater AI \href{https://underwater-ai.github.io/}{\faGlobe}}{2025--present}{DeepTech startup: deep networks and early-fusion learning for underwater image enhancement and marine species identification.}
 
-\Needspace{31\baselineskip}\sect{Selected Projects}
+\sect{Selected Projects}
 
-\proj{Solvation of C$_{60}$ in Water \href{https://github.com/Shuvam-Banerji-Seal/Solvent-Structure-around-NanoParticles}{\faGithub}}{2025}{LAMMPS MD with AIREBO, automated RDF extraction and a surrogate ML pipeline (GPR, neural nets, XGBoost).}
+\proj{Perlin Noise in Molecular Structure Search \href{https://github.com/Shuvam-Banerji-Seal/perlin-noise-molecular-search}{\faGithub}}{2026}{With V.~R.~K.~Ganapathy: bond-graph Perlin fields as basin-hopping torsion moves versus correlation-matched Gaussian kicks; across 13 test suites Perlin never won significantly, and both favourable signals failed pre-registered re-tests.}
 
-\proj{opngx \href{https://github.com/Shuvam-Banerji-Seal/opngx}{\faGithub}}{2026}{Pixel-exact, SIMD-dispatched extractor for Optronis high-speed-camera recordings (CLI, GUI, Python).}
+\proj{CH5103 Term Paper \href{https://github.com/Shuvam-Banerji-Seal/CH5103_Term_Paper}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/CH5103_Term_Paper/}{\faGlobe}}{2026}{Verified a WIREs review of uncommon electronic configurations: 18 sections of derivations checked with PySCF, SymPy and exact diagonalisation, identities proved in Lean~4; found a sign and a citation error. 134-frame deck, nearly three-hour narrated video.}
 
-\proj{Legal Document Retrieval RAG \href{https://github.com/Shuvam-Banerji-Seal/CCA-2015-LLM}{\faGithub}}{2025}{LLaMA-3.2, Nomic embeddings, ChromaDB and Mistral-OCR over the Commercial Courts Act.}
+\proj{Solvation of C$_{60}$ in Water \href{https://github.com/Shuvam-Banerji-Seal/Solvent-Structure-around-NanoParticles}{\faGithub}}{2025}{CH4114 project: LAMMPS AIREBO MD, automated RDF and coordination numbers, and a surrogate ML model (GPR, neural nets, XGBoost).}
 
-\proj{Agentic Database Builder \href{https://github.com/Shuvam-Banerji-Seal/Agentic_Database_Builder}{\faGithub}}{2024}{LLM-driven schema generation, validation and curation.}
+\proj{Solar-Flare Forecasting from Aditya-L1 \href{https://github.com/Shuvam-Banerji-Seal/ISRO-BAH-IISERK}{\faGithub}}{2026}{Bharatiya Antariksh Hackathon 2026: SoLEXS and HEL1OS X-ray light curves, 179 features GPU-batched on an A100, and CatBoost, XGBoost and LightGBM forecasters (TSS, AUC).}
 
-\proj{Automated Event Coupon System \href{https://github.com/Shuvam-Banerji-Seal/Automated-Event-Coupon-Sender-Email-and-Verification-Application}{\faGithub}}{2025}{Flask app with Google OAuth, bulk email and real-time QR verification.}
+\proj{Drone Video to 3D Model \href{https://github.com/Shuvam-Banerji-Seal/SIH_2D-to-3D}{\faGithub}}{2026}{Smart India Hackathon problem 26158 (NTRO): one video to a georeferenced textured mesh and point cloud on one GPU (RAFT-flow SfM, Depth Anything~V2, TSDF); OBJ, PLY, LAS, GeoTIFF, glTF.}
 
-\proj{Full-Stack E-Commerce GUI in C \href{https://github.com/Shuvam-Banerji-Seal/CS3101-E-Commerce-App-in-C.git}{\faGithub}}{2024}{GTK4 and SQLite3 storefront with a BM25-backed chatbot.}
+\proj{opngx \href{https://github.com/Shuvam-Banerji-Seal/opngx}{\faGithub}}{2026}{C engine for Optronis high-speed-camera recordings: 50,000 frames in about 10\,s, pixel-identical to the vendor's export; sub-pixel tracking and optical-trap analysis (MSD, PSD, stiffness); CLI, GUI, Python package.}
 
-\proj{WeLearn Bot in C \href{https://github.com/Shuvam-Banerji-Seal/welearnbot_in_C}{\faGithub}}{2025}{Multi-threaded course-resource downloader with CLI, GTK4 GUI and encrypted credentials.}
+\proj{AnimeMate \href{https://github.com/Shuvam-Banerji-Seal/AnimeMate}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/AnimeMate/}{\faGlobe}}{2025--26}{Kotlin Android swipe recommender for anime, manga and light novels on the MyAnimeList API, with a Twitter/X-inspired recommendation engine.}
 
-\proj{TCP Activity Monitor for Arch Linux \href{https://github.com/Shuvam-Banerji-Seal/TCP-Count-Monitor-for-Arch-Linux}{\faGithub}}{2025}{systemd-integrated logging of socket states and per-process connections.}
-
-\proj{Wi-Fi Channel Optimiser \href{https://github.com/Shuvam-Banerji-Seal/Wi-Fi-channel-optimizer}{\faGithub}}{2024}{Bash tool for scanning, speed benchmarking and channel selection.}
-
-\proj{SMC Canteen System Modernisation}{2024}{Legacy canteen system ported to a modular Django app for 2,000+ users.}
-
-\proj{Coordination Chemistry Twists Simulator \href{https://github.com/Shuvam-Banerji-Seal/Ray-Dutt-and-Bailar-Twists-Simulator}{\faGithub}}{2024}{Interactive 3D Ray--Dutt and Bailar twist mechanisms.}
-
-\proj{Spherical Harmonics Visualiser \href{https://github.com/Shuvam-Banerji-Seal/simple-spherical-harmonics-visualizer}{\faGithub}}{2023--24}{Flask and Plotly orbital visualiser for teaching.}
+\proj{rtl8852bd-bt-dkms \href{https://github.com/Shuvam-Banerji-Seal/rtl8852bd-bt-dkms}{\faGithub}}{2026}{Patched Linux \texttt{btrtl} module (DKMS) that brings up Realtek RTL8852BD Bluetooth; Arch package and an RFC patch to mainline.}
 
 \sect{Leadership \& Community Impact}
 
-\proj{President, Slashdot, the Programming and Design Club \href{https://slashdot-iiserk.github.io/}{\faGlobe}}{2025--present}{Elected with \textbf{99\% approval}; runs workshops, hackathons and ML and local-LLM sessions.}
+\proj{President, Slashdot, the Programming and Design Club \href{https://slashdot-iiserk.github.io/}{\faGlobe}}{2025--present}{Elected with a \textbf{99\% approval vote}; directs workshops, hackathons, ML and local-LLM sessions, and the club's open-source and web presence.}
 
 \proj{Office Bearer, Valence Chemistry Club}{2025--present}{IISER Kolkata.}
 
-\proj{Organiser, Qiskit Fallfest 2025}{Oct 2025}{Sponsored by IBM Quantum; one of 150 institutes selected globally.}
+\proj{Organiser, Qiskit Fallfest 2025}{Oct 2025}{Local chapter, one of 150 institutes selected globally and sponsored by IBM Quantum; hands-on Qiskit SDK workshops.}
 
 \proj{Event Lead, Anicon 3.0 and 2.0}{2023--25}{Sci-fi convention editions with 500+ participants.}
 
@@ -269,34 +265,46 @@
 
 \proj{COVID-19 relief coordinator; Ek-Pehal mentor}{2020--present}{Relief work in 2020--21; mentoring ongoing.}
 
-{\small\textbf{Also:} district-level debate and quiz finalist; Shotokan Karate; fourth-year art and painting student.}\par\vspace{3.2pt}
+\note{\textbf{Also:} district-level debate and quiz finalist; Shotokan Karate; fourth-year art and painting student.}
 
-\Needspace{26\baselineskip}\sect{Service, Talks \& Judging}
+\sect{Service, Talks \& Judging}
 
-\proj{Peer Reviewer, AAAI and ICWSM}{present}{AAAI Conference on AI; International AAAI Conference on Web and Social Media.}
+\proj{Peer Reviewer, AAAI, ICWSM and WWW}{present}{AAAI Conference on AI; International AAAI Conference on Web and Social Media; ACM Web Conference.}
 
-\proj{Track Co-organiser, FIRE 2026 SYCO PHANCY Shared Task \href{https://sycolex.com/}{\faGlobe}}{2026}{Explainable AI in legal reasoning, with collaborators from IISER Kolkata, Universit\'e de Bretagne Occidentale and the University of Amsterdam.}
+\proj{Track Co-organiser, FIRE 2026 SYCO PHANCY Shared Task \href{https://sycolex.com/}{\faGlobe}}{2026}{``Explainable AI in Legal Reasoning: From Statute Prediction to Sycophancy Detection'', with IISER Kolkata, Universit\'e de Bretagne Occidentale and the University of Amsterdam; LLM interpretability and sycophancy detection.}
 
 \entryv{Guest Lecturer \& Guest of Honour, CBSE District-Level Deliberation \href{https://shuvam-banerji-seal.github.io/ai-in-real-world-context/}{\faGlobe}~\href{https://github.com/Shuvam-Banerji-Seal/ai-in-real-world-context}{\faGithub}}{Aug 2026}{CBSE STEM DLD on Computational Thinking \& AI, ABHS, Kolkata}{%
-\textbf{AI subject expert} for \textbf{64 teachers from 38 schools}: ``AI in the Real-World Context'', 60 minutes; slides open (HTML, Beamer PDF).}
+\textbf{AI subject expert} for \textbf{64 teachers from 38 schools}: ``AI in the Real-World Context'', covering what AI tools are, the next-token prediction beneath them, and how to teach with them responsibly. The 60-minute talk is open (HTML, Beamer PDF).}
 
-\proj{Invited Judge, Voice of Youth 2026 National Summit}{1--2 Aug 2026}{Raajkutir, Kolkata; judged technology and innovation teams.}
+\proj{Invited Judge, Voice of Youth 2026 National Summit}{1--2 Aug 2026}{Raajkutir, Kolkata; national teen-led innovation and leadership summit. Judged technology and innovation teams on depth, feasibility and impact.}
 
-\proj{Domain Judge, Computer Science Events}{Jul 2025}{La Martiniere for Boys Annual Science Fest, Kolkata.}
+\proj{Domain Judge, Computer Science Events}{Jul 2025}{La Martiniere for Boys Annual Science Fest, Kolkata: project demos, live coding and problem solving.}
 
-\proj{Technical Talk -- Running and Optimising Local LLMs}{Aug 2025}{Slashdot, IISER Kolkata.}
+\proj{Technical Talk -- Running and Optimising Local LLMs}{Aug 2025}{Slashdot, IISER Kolkata: hardware, quantisation, embeddings and vector databases.}
 
-\proj{Talk -- Sustainability, AI and Emerging Technologies}{Aug 2025}{Valence Chemistry Club, IISER Kolkata.}
+\proj{Talk -- Sustainability, AI and Emerging Technologies}{Aug 2025}{Valence Chemistry Club, IISER Kolkata: sustainability science bridged with AI-driven modelling, retrieval systems and computational-chemistry tools.}
 
 \sect{Professional Experience}
 
-\proj{Freelance Web Developer \& Designer}{2024--25}{Sites for \href{https://chemactiva.com/}{ChemActiva Innovations} (nanocellulose startup, DST-NIDHI PRAYAS grantee), \href{https://anicon3.github.io/}{Anicon 3.0} and the \href{https://shuvam-banerji-seal.github.io/EFAML_WEB/index.html}{EFAML lab}.}
+\proj{Teaching Assistant, IISER Kolkata}{2026--present}{CH4114 Molecular Simulation and CS3102 Introduction to Python Programming; incoming teaching assistant for the NPTEL course on Information Retrieval by Dr.~Dwaipayan Roy.}
 
-\proj{Private Educator \& Technical Trainer}{2018--present}{Self-employed, Kolkata: computer science, physics and chemistry for ICSE, CBSE and WB Board students; 50+ mentored.}
+\proj{Freelance Web Developer \& Designer}{2024--25}{Built the \href{https://chemactiva.com/}{ChemActiva Innovations} website end to end (nanocellulose DeepTech startup; DST-NIDHI PRAYAS and HDFC Parivartan grantee); led web development for \href{https://anicon3.github.io/}{Anicon 3.0} and designed the \href{https://shuvam-banerji-seal.github.io/EFAML_WEB/index.html}{EFAML lab} page.}
 
-\proj{Technical Consultant}{2021--present}{Self-employed, Kolkata: HPC solutions, system optimisation and BIOS/UEFI configuration; 50+ custom builds.}
+\proj{Private Educator \& Technical Trainer}{2018--present}{Self-employed, Kolkata: CS, physics, chemistry and English for ICSE, CBSE and WB Board students; 50+ mentored.}
 
-\proj{Published Author, \textit{MindScapes}}{2020}{Creative anthology (ISBN~\mbox{978-9389923209}); workshops on technical and creative writing.}
+\proj{Technical Consultant}{2021--present}{Self-employed, Kolkata: HPC solutions, system optimisation, BIOS/UEFI and OS installation; 50+ custom builds.}
+
+\proj{Published Author, \textit{MindScapes}}{2020}{Creative anthology on metaphorical and philosophical themes (ISBN~\mbox{978-9389923209}); writing workshops.}
+
+\sect{Tutorials Developed}
+
+\proj{Complete C Programming Course \href{https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners}{\faGithub}}{2025}{20 modules from fundamentals to network programming, ML and GTK4.}
+
+\proj{Python Course for Beginners \href{https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners}{\faGithub}}{2025}{Core Python through local LLM deployment, with notebooks and projects.}
+
+\proj{Shaders for Beginners \href{https://github.com/Shuvam-Banerji-Seal/shaders-for-beginners}{\faGithub}~\href{https://shuvam-banerji-seal.github.io/shaders-for-beginners/}{\faGlobe}}{2026}{11 lessons on GLSL, the graphics pipeline, Vulkan and audio-reactive shaders; 15+ worked shaders and a WebGL editor.}
+
+\proj{CH4114 Molecular Simulation Tutorials \href{https://github.com/Shuvam-Banerji-Seal/CH4114_Molecular_Simulation_Tutorials}{\faGithub}}{2026}{Sessions on Git, project organisation and \texttt{uv} environments for reproducible simulation work.}
 
 \end{paracol}
 \end{document}
