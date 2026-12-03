@@ -1,10 +1,12 @@
 /**
  * CV data for the 3D road.
  *
- * Everything here is derived from the LaTeX sources in the repository root
- * (Shuvam_Banerji_Seal_CV.tex is the master; the 3-page and 1-page versions
- * are condensations of it). The road renders `milestones` in `sortKey` order,
- * so the walk down the road *is* the chronology.
+ * Everything here is derived from the LaTeX sources in the repository root.
+ * Shuvam_Banerji_Seal_CV_3page.tex carries the latest editorial decisions
+ * (what is listed and how it is worded); Shuvam_Banerji_Seal_CV.tex, the full
+ * master, fills in extra detail. Where the two disagree, the 3-page CV wins.
+ * The road renders `milestones` in `sortKey` order, so the walk down the road
+ * *is* the chronology.
  *
  * If the .tex files change, update this file and run `npm test`.
  */
@@ -12,16 +14,15 @@
 export const profile = {
   name: 'Shuvam Banerji Seal',
   tagline: 'Computational Chemist · AI/ML & Information Retrieval Researcher · DeepTech & AI-Fintech Co-Founder',
-  degree: 'BS-MS Dual Degree (Chemistry Major, Computer Science Minor)',
+  degree: 'BS-MS Dual Degree, Fifth Year (Chemistry Major, Computer Science Minor)',
   institution: 'IISER Kolkata',
   interests: [
-    'Density functional theory & electronic structure (Quantum ESPRESSO, Gaussian)',
-    'Molecular dynamics and simulation (LAMMPS)',
-    'Machine learning for the physical and life sciences (transformers, mixture-of-experts)',
-    'Structural bioinformatics and RNA structure prediction',
-    'Information retrieval and retrieval-augmented generation',
-    'Formal verification in Lean 4',
-    'AI safety, evaluation and agentic systems'
+    'Electronic structure and molecular simulation (DFT, MD, structure search)',
+    'Machine learning for the physical and life sciences, notably RNA structure prediction',
+    'Information retrieval and RAG',
+    'LLM evaluation and AI safety (sycophancy, LLM-as-a-Judge)',
+    'Machine-checked mathematics in Lean 4',
+    'Information-theoretic structure of biological sequences'
   ],
   links: [
     { label: 'Email', url: 'mailto:sbs22ms076@iiserkol.ac.in' },
@@ -68,25 +69,25 @@ export const KINDS = {
  */
 export const milestones = [
   {
-    id: 'school-new-horizon',
-    sortKey: 2009,
-    when: '2009 – 2019',
-    kind: 'education',
-    title: 'The New Horizon High School',
-    org: 'Secondary schooling (WBBSE), English medium',
-    summary: 'Ten years of secondary schooling, finishing at 83.75%.',
-    tags: ['WBBSE', '83.75%']
-  },
-  {
     id: 'tutor-start',
     sortKey: 2018,
     when: '2018 – Present',
     kind: 'work',
     title: 'Private Educator & Technical Trainer',
-    org: 'Self-employed, Kolkata',
+    org: 'Advanced Computing & Basic Sciences Instruction (self-employed), Kolkata',
     summary:
-      'Teaching computer science, physics and chemistry to ICSE, CBSE and West Bengal Board students.',
-    bullets: ['Mentored 50+ students through board and competitive examinations.']
+      'Developing and teaching courses in computer science, physics, chemistry and English for high-school students on the ICSE, CBSE and West Bengal Board syllabi.',
+    bullets: ['Mentored 50+ students for board and competitive examinations.']
+  },
+  {
+    id: 'school-new-horizon',
+    sortKey: 2019,
+    when: '2019',
+    kind: 'education',
+    title: 'The New Horizon High School',
+    org: 'Secondary schooling (WBBSE), English medium',
+    summary: 'Secondary level schooling in the English medium under WBBSE, finishing at 83.75%.',
+    tags: ['WBBSE', '83.75%']
   },
   {
     id: 'young-scientist-speaker',
@@ -104,28 +105,29 @@ export const milestones = [
     kind: 'education',
     title: "Jodhpur Park Boys' High School",
     org: 'Higher Secondary (WBCHSE)',
-    summary: 'Physics, Mathematics, Chemistry and Computer Science. Finished at 83%.',
+    summary:
+      'Higher secondary education in Physics, Mathematics, Chemistry and Computer Science, finishing at 83%.',
     tags: ['WBCHSE', '83%']
   },
   {
     id: 'mindscapes',
     sortKey: 2020.1,
     when: '2020',
-    kind: 'publication',
+    kind: 'work',
     title: 'Published Author – MindScapes',
-    org: 'ISBN 978-9389923209, Kolkata',
-    summary:
-      'A published creative anthology on metaphorical and philosophical themes, alongside workshops on technical and creative writing.'
+    org: 'Creative anthology, ISBN 978-9389923209, Kolkata',
+    summary: 'A published creative anthology on metaphorical and philosophical themes.',
+    bullets: ['Conducted workshops on technical and creative writing.']
   },
   {
     id: 'covid-relief',
     sortKey: 2020.5,
-    when: '2020 – 2021',
+    when: '2020 – Present',
     kind: 'leadership',
-    title: 'COVID-19 Relief Coordinator',
-    org: 'Volunteer work, Kolkata',
+    title: 'COVID-19 Relief Coordinator & Ek-Pehal Mentor',
+    org: 'Social impact and community service',
     summary:
-      'Coordinated pandemic relief efforts; later a mentor with the Ek-Pehal education initiative.'
+      'Coordinated COVID-19 relief work in 2020–21; now mentoring students under the Ek-Pehal education initiative.'
   },
   {
     id: 'calcutta-university',
@@ -134,8 +136,9 @@ export const milestones = [
     kind: 'education',
     title: 'University of Calcutta',
     org: 'B.Sc. Honours in Physics (first year only)',
-    summary: 'One year of physics honours before transferring to the IISER dual-degree programme.',
-    tags: ['CGPA 8.308']
+    summary:
+      'One year of B.Sc. Honours in Physics, before starting the BS-MS dual degree at IISER Kolkata in 2022.',
+    tags: ['CGPA 8.308/10']
   },
   {
     id: 'technical-consultant',
@@ -145,17 +148,17 @@ export const milestones = [
     title: 'Technical Consultant',
     org: 'Self-employed, Kolkata',
     summary:
-      'High-performance computing solutions, system optimisation and BIOS/UEFI configuration.',
-    bullets: ['50+ custom builds delivered.']
+      'Designing and implementing high-performance computing solutions, with system optimisation, BIOS/UEFI configuration and OS installation.',
+    bullets: ['50+ custom builds completed.']
   },
   {
     id: 'entrance-exams',
     sortKey: 2022.1,
     when: '2022',
     kind: 'award',
-    title: 'JEE Advanced, IAT and WBJEE',
+    title: 'JEE Main and Advanced, IAT and WBJEE',
     org: 'National entrance examinations',
-    summary: 'Qualified all three in the top fractions of the national candidate pool.',
+    summary: 'Placed in the top 0.1%, 0.06% and 0.05% of candidates respectively.',
     tags: ['JEE top 0.1%', 'IAT top 0.06%', 'WBJEE top 0.05%']
   },
   {
@@ -166,8 +169,8 @@ export const milestones = [
     title: 'IISER Kolkata – BS-MS Dual Degree',
     org: 'Chemistry Major with Computer Science Minor',
     summary:
-      'The five-year integrated dual degree, where the computational chemistry and the AI/ML strands of this CV converge.',
-    tags: ['CGPA 8.2']
+      'The BS-MS dual degree at the Indian Institute of Science Education and Research Kolkata, now in its fifth year: where the computational chemistry and the AI/ML strands of this CV converge.',
+    tags: ['CGPA 8.2/10']
   },
   {
     id: 'reliance-scholar',
@@ -176,17 +179,17 @@ export const milestones = [
     kind: 'award',
     title: 'Reliance Foundation Undergraduate Scholar',
     org: 'Reliance Foundation',
-    summary: 'Among the top 5,000 awardees nationally after the RF-UG aptitude test.'
+    summary: 'Top 5,000 nationally in the RF-UG aptitude test.'
   },
   {
     id: 'naest',
     sortKey: 2023.4,
     when: '2023',
     kind: 'award',
-    title: 'NAEST – Zonal Runners Up',
+    title: 'NAEST – Zonal Runner-up',
     org: 'IIT Kanpur and Shiksha Sopan',
     summary:
-      'National Anveshika Experimental Skill Test: building extensive experimental setups from household items.',
+      'National Anveshika Experimental Skill Test: experimental setups built from household items.',
     links: [
       {
         label: 'Sample experiments',
@@ -195,27 +198,38 @@ export const milestones = [
     ]
   },
   {
+    id: 'anicon-event-lead',
+    sortKey: 2023.6,
+    when: '2023 – 2025',
+    kind: 'leadership',
+    title: 'Event Lead, Anicon 3.0 and 2.0',
+    org: 'IISER Kolkata',
+    summary: 'Led two editions of the sci-fi convention with 500+ participants.',
+    tags: ['500+ participants']
+  },
+  {
     id: 'statuscode0',
     sortKey: 2023.8,
     when: '2023',
     kind: 'hackathon',
     title: 'StatusCode0 – 1st Rank, MATLAB Track',
     org: 'IIIT Kalyani',
-    summary: 'A domestic waste-type data analysis tool built for a proposed startup solution.'
+    summary: 'A domestic-waste type data analysis tool for a proposed start-up solution.',
+    links: [{ label: 'Event', url: 'https://statuscode0.devfolio.co/' }]
   },
   {
     id: 'trec-tot',
     sortKey: 2024.1,
     when: '2024',
     kind: 'publication',
-    title: 'IISERK@ToT 2024: Query Reformulation and Layered Retrieval',
+    title: 'IISERK@ToT 2024: Query Reformulation and Layered Retrieval for Tip-of-the-Tongue Items',
     org: 'TREC 2024 Proceedings',
     summary:
-      'Four-step query reformulation combined with two-layer BM25 retrieval for tip-of-the-tongue known-item search.',
+      'Known-item retrieval for searchers who cannot recall exact identifiers, in the TREC Tip-of-the-Tongue track: four-step query reformulation with two-layer retrieval (tuned BM25 plus LLM query enhancement).',
     bullets: [
-      'Multi-layer BM25 filtering in Lucene/Java with dynamic search-domain contraction.',
-      'Transformer-based query expansion via local LLMs using multi-shot and chain-of-thought prompting.',
-      'Recall@1000 of 0.8067, on par with specifically modified DPR models.'
+      'Authors: S. Adhikary*, S. Banerji Seal*, S. Sar, D. Roy (*equal contribution).',
+      'The two-layer approach performed best, with Recall@1000 of 0.8067 and improved NDCG.',
+      'Guided by Dr. Dwaipayan Roy: layered BM25 in Lucene (Java) with dynamic search-domain contraction, plus LLM query expansion via multi-shot and chain-of-thought prompting; on par with modified DPR.'
     ],
     tags: ['BM25', 'Lucene', 'Information Retrieval'],
     links: [
@@ -229,17 +243,27 @@ export const milestones = [
     kind: 'award',
     title: 'Mimansa – Zonal Topper',
     org: 'IISER Pune',
-    summary: 'Mathematical problem solving.'
+    summary: 'Zonal topper in mathematics.'
+  },
+  {
+    id: 'supramolecular-discussions',
+    sortKey: 2024.3,
+    when: '2024',
+    kind: 'leadership',
+    title: 'Organiser, Supramolecular Discussions 2024',
+    org: 'IISER Kolkata',
+    summary: 'Organised the Supramolecular Discussions 2024 academic event.',
+    bullets: ['Also organised GIAN courses on soft oxometalates and X-ray crystallography.']
   },
   {
     id: 'sih-2024',
     sortKey: 2024.4,
     when: '2024',
     kind: 'hackathon',
-    title: 'Smart India Hackathon – Finalist',
-    org: 'Government of India',
+    title: 'Smart India Hackathon – Participant',
+    org: 'Proposals: court-case retrieval (RAG) and air-quality mapping',
     summary:
-      'SIH1701, a context-aware AI retrieval framework for commercial courts, and SIH1734, deep learning for air-quality mapping.'
+      'Proposals on commercial-courts case retrieval with retrieval-augmented generation, and on deep-learning air-quality mapping.'
   },
   {
     id: 'statuscode1',
@@ -249,30 +273,18 @@ export const milestones = [
     title: 'StatusCode1 – 1st Rank, GIAN Track',
     org: 'IIIT Kalyani',
     summary:
-      "A natural-language search engine over GIAN's abandoned US patents, so users can search without knowing the patent terminology.",
+      "An AI-based natural-language search engine for GIAN's database of abandoned US patents, so users need no patent jargon.",
     bullets: [
-      'Nomic embeddings of patent abstracts with similarity search.',
-      'Selenium and BeautifulSoup scraping pipeline built to survive anti-scraping measures.'
+      'Nomic embeddings of patent abstracts, ranked by similarity.',
+      'Built the web scraper that collected the patent data (Selenium, BeautifulSoup).'
     ],
     links: [
       {
         label: 'GitHub',
         url: 'https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents'
-      }
-    ]
-  },
-  {
-    id: 'ecommerce-c',
-    sortKey: 2024.8,
-    when: '2024',
-    kind: 'project',
-    title: 'Full-Stack E-Commerce GUI in C',
-    org: 'Under Dr. Kripabandhu Ghosh, IISER Kolkata',
-    summary:
-      'A GTK4 and SQLite3 storefront with a static-context chatbot over optimised BM25 retrieval.',
-    tags: ['C', 'GTK4', 'SQLite3'],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/CS3101-E-Commerce-App-in-C.git' }
+      },
+      { label: 'GIAN patents', url: 'https://gian.org/abandoned-us-patents/' },
+      { label: 'Event', url: 'https://statuscode-1.devfolio.co/' }
     ]
   },
   {
@@ -283,7 +295,12 @@ export const milestones = [
     title: 'Freelance Web Developer & Designer',
     org: 'ChemActiva Innovations · Anicon 3.0 · EFAML Lab',
     summary:
-      'Built the site for ChemActiva Innovations Pvt. Ltd., a nanocellulose startup and DST-NIDHI PRAYAS and HDFC Parivartan grantee, plus Anicon 3.0 (Inquivesta XI) and the EFAML materials-science lab page at IISER Kolkata.',
+      'Websites for a nanocellulose DeepTech startup, the Anicon 3.0 convention and the EFAML laboratory at IISER Kolkata.',
+    bullets: [
+      'ChemActiva Innovations Pvt. Ltd. (nanocellulose DeepTech startup; DST-NIDHI PRAYAS and HDFC Parivartan grantee): designed and built the public website end to end, from information architecture and responsive layout to product and technology pages and deployment.',
+      "Anicon 3.0 (Inquivesta XI, IISER Kolkata): led the event's web development.",
+      "EFAML laboratory, IISER Kolkata (2025): designed the lab's information page."
+    ],
     links: [
       { label: 'ChemActiva', url: 'https://chemactiva.com/' },
       { label: 'Anicon 3.0', url: 'https://anicon3.github.io/' },
@@ -291,29 +308,17 @@ export const milestones = [
     ]
   },
   {
-    id: 'legal-rag',
-    sortKey: 2025.1,
-    when: 'February 2025',
-    kind: 'project',
-    title: 'Legal Document Retrieval RAG',
-    org: 'Commercial Courts Act corpus',
-    summary:
-      'A retrieval stack over legal texts using LLaMA-3.2, Nomic embeddings, ChromaDB and Mistral-OCR, served through Streamlit.',
-    tags: ['RAG', 'ChromaDB', 'OCR'],
-    links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/CCA-2015-LLM' }]
-  },
-  {
     id: 'c60-solvation',
     sortKey: 2025.2,
     when: '2025',
-    kind: 'research',
-    title: 'Solvation of C₆₀ Nanoparticles in Water',
-    org: 'Computational science project, IISER Kolkata',
+    kind: 'project',
+    title: 'Solvation of C₆₀ in Water',
+    org: 'CH4114 project, IISER Kolkata',
     summary:
-      'LAMMPS molecular dynamics of C₆₀ solvation with AIREBO potentials, feeding a machine-learned surrogate for system properties.',
+      'LAMMPS molecular dynamics of C₆₀ solvation with AIREBO potentials, feeding a surrogate machine-learning model for system properties.',
     bullets: [
-      'Automated structural feature extraction: radial distribution functions, coordination numbers.',
-      'Surrogate pipeline with Gaussian process regression, neural networks and XGBoost predicting properties at unsampled parameter values.'
+      'Automated structural feature extraction: radial distribution functions and coordination numbers.',
+      'Surrogate pipeline (Gaussian process regression, neural networks, XGBoost) predicting system properties at unsampled parameter values.'
     ],
     tags: ['LAMMPS', 'AIREBO', 'Molecular Dynamics'],
     links: [
@@ -331,10 +336,10 @@ export const milestones = [
     title: 'Research Intern, HistoXai',
     org: 'Astroloop Technologies Pvt. Ltd., Bangalore',
     summary:
-      'Comparative analysis of 30+ open-source digital histopathology quality-assessment frameworks.',
+      'Compared 30+ open-source digital-histopathology slide quality-assessment frameworks: architectures, datasets, performance metrics and limitations, for future model integration.',
     bullets: [
-      'Evaluated HistoQC, PathProfiler, GrandQC, HistoROI and FASTPathology on architecture, training data, metrics and limitations.',
-      'Tech: Python, OpenCV, PyTorch, Scikit-learn, Pandas.'
+      'Frameworks included HistoQC, PathProfiler, GrandQC, HistoROI and FASTPathology.',
+      'Tech: Python, OpenCV, PyTorch, scikit-learn, Pandas.'
     ],
     tags: ['Digital Pathology', 'PyTorch']
   },
@@ -344,15 +349,16 @@ export const milestones = [
     when: 'July 2025',
     kind: 'research',
     title: 'Hybrid RAG for Verifiable Answer Synthesis',
-    org: 'Under Dr. Dwaipayan Roy, Computational and Data Sciences, IISER Kolkata',
+    org: 'Guided by Dr. Dwaipayan Roy, Dept. of Computation and Data-Science, IISER Kolkata',
     summary:
-      'An end-to-end retrieval-augmented generation pipeline over IISER Kolkata intranet documents that answers with verifiable inline citations.',
+      'A retrieval-augmented generation pipeline over IISER Kolkata intranet documents that answers with verifiable inline citations.',
     bullets: [
-      'Automated Selenium acquisition, OCR with PyMuPDF and EasyOCR, context-aware chunking with metadata enrichment.',
-      'Qwen3-4B embeddings in FAISS; hybrid dense plus BM25 retrieval fused by Reciprocal Rank Fusion.',
-      'Query refinement with hypothetical answers, surfaced through a Streamlit interface.'
+      'Automated Selenium crawling, OCR with PyMuPDF and EasyOCR, and metadata-aware chunking.',
+      'Qwen3-4B embeddings in FAISS; dense plus BM25 retrieval fused by Reciprocal Rank Fusion.',
+      'Hypothetical-answer query refinement, served through a Streamlit interface.'
     ],
-    tags: ['RAG', 'FAISS', 'Reciprocal Rank Fusion']
+    tags: ['RAG', 'FAISS', 'Reciprocal Rank Fusion'],
+    links: [{ label: 'Dr. Dwaipayan Roy', url: 'https://dwaipayanroy.github.io/' }]
   },
   {
     id: 'la-martiniere-judge',
@@ -362,60 +368,69 @@ export const milestones = [
     title: 'Domain Judge, Computer Science Events',
     org: 'La Martiniere for Boys Annual Science Fest, Kolkata',
     summary:
-      'External judge for project demonstrations, live coding and problem-solving rounds.'
+      'External judge for the Computer Science events: project demonstrations, live coding and problem-solving rounds.'
   },
   {
     id: 'local-llm-talk',
     sortKey: 2025.6,
     when: 'August 2025',
     kind: 'talk',
-    title: 'Running and Optimising Local LLMs',
-    org: 'Slashdot Student Chapter, IISER Kolkata',
+    title: 'Technical Talk – Running and Optimising Local LLMs',
+    org: 'Slashdot, IISER Kolkata',
     summary:
-      'A hands-on session on hardware selection, quantisation, embedding pipelines, vector databases and practical optimisation for local LLM deployment.'
+      'A hands-on session on hardware setups, quantisation, embedding pipelines, vector databases and optimisation for local LLM deployment.'
   },
   {
     id: 'sustainability-talk',
     sortKey: 2025.62,
     when: 'August 2025',
     kind: 'talk',
-    title: 'Sustainability, AI and Emerging Technologies',
-    org: 'Valence Chemistry Society, IISER Kolkata',
+    title: 'Talk – Sustainability, AI and Emerging Technologies',
+    org: 'Valence Chemistry Club, IISER Kolkata',
     summary:
-      'An interdisciplinary talk bridging sustainability science with AI-driven modelling, retrieval systems and computational chemistry tooling.'
+      'An interdisciplinary talk bridging sustainability science with AI-driven modelling, retrieval systems and computational chemistry tools.'
   },
   {
     id: 'slashdot-president',
     sortKey: 2025.65,
     when: 'August 2025 – Present',
     kind: 'leadership',
-    title: 'President, Slashdot – Programming & Design Club',
+    title: 'President, Slashdot, the Programming and Design Club',
     org: 'IISER Kolkata',
     summary:
-      'Elected to lead the official programming and design club with a 99% approval vote of the club membership, one of the strongest endorsements recorded for the post.',
+      'Elected to lead the official programming and design club of IISER Kolkata with a 99% approval vote.',
     bullets: [
-      "Directing the club's technical programme: workshops, hackathons, machine-learning and local-LLM sessions.",
-      "Owner of the club's open-source and web presence."
+      "Directing the club's technical programme: workshops, hackathons, machine-learning and local-LLM sessions, and the club's open-source and web presence."
     ],
-    tags: ['99% mandate'],
+    tags: ['99% approval vote'],
     links: [{ label: 'Club site', url: 'https://slashdot-iiserk.github.io/' }]
+  },
+  {
+    id: 'valence-office-bearer',
+    sortKey: 2025.66,
+    when: 'August 2025 – Present',
+    kind: 'leadership',
+    title: 'Office Bearer, Valence Chemistry Club',
+    org: 'IISER Kolkata',
+    summary: 'Office bearer of the Valence Chemistry Club at IISER Kolkata.'
   },
   {
     id: 'capital-one',
     sortKey: 2025.7,
-    when: 'August 2025',
+    when: '2025',
     kind: 'hackathon',
     title: 'Capital One Launchpad – Top 14 of 5,073 Teams',
     org: 'Capital One India',
     summary:
-      'IndicAgri, a multi-modal RAG advisor for Indian agriculture supporting 20+ Indian languages with scientifically cited, hyper-localised answers.',
+      'IndicAgri: an agentic, multi-modal RAG advisor for Indian agriculture in 20+ Indian languages, with cited, hyper-localised answers.',
     bullets: [
-      'Agentic advisor built on RAG, LangChain and open-weight LLMs (Gemma, DeepSeek).',
-      'Autonomous data pipeline that curated a novel 15k+ document dataset, released on Hugging Face.'
+      'Built with RAG, LangChain and open-source LLMs (Gemma, DeepSeek).',
+      'Engineered an autonomous curation pipeline for a 15k+ document Indian-agriculture corpus.'
     ],
     tags: ['RAG', 'LangChain', 'Team Fibonacci'],
     links: [
-      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/Answering_Agriculture' }
+      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/Answering_Agriculture' },
+      { label: 'Launchpad', url: 'https://capitalone.hackerearth.com/' }
     ]
   },
   {
@@ -424,13 +439,13 @@ export const milestones = [
     when: '2025 – Present',
     kind: 'startup',
     title: 'Co-Founder – iFiNN and UnderWater AI',
-    org: 'MeitY Startup Hub (GENESIS) funded, incubated at RISE Foundation, IISER Kolkata',
+    org: 'Funded by MeitY Startup Hub (GENESIS), incubated at the RISE Foundation, IISER Kolkata',
     summary:
-      'Two funded ventures: iFiNN, an AI-fintech platform for automated smart trading alerts, and UnderWater AI, a deeptech company for underwater image enhancement.',
+      'Two funded ventures: iFiNN, an AI-fintech startup delivering ML-driven trading alerts, and UnderWater AI, a DeepTech startup for underwater image enhancement.',
     bullets: [
-      'iFiNN (Co-Founder & Lead Developer): democratising ML and AI tooling through a simple interface for alerts across stocks, crypto and mutual funds.',
-      'UnderWater AI (Co-Founder & CTO): deep neural networks and early-fusion learning for underwater image quality and marine species identification.',
-      'Both funded; DPIIT registration in progress (Q1 2026); products shipping by 2027.'
+      'iFiNN (Co-Founder & Lead Developer): a platform with a simple UI/UX that delivers ML-driven trading alerts across stocks, crypto and mutual funds.',
+      'UnderWater AI (Co-Founder & CTO): deep neural networks and early-fusion learning for underwater image enhancement and marine species identification, aimed at researchers and marine-industry applications.',
+      'Both funded; DPIIT registration in progress; products shipping by 2027.'
     ],
     tags: ['MeitY GENESIS', 'DeepTech', 'Fintech'],
     links: [
@@ -445,16 +460,16 @@ export const milestones = [
     kind: 'award',
     title: 'ChemEnigma – 1st Rank',
     org: 'IISc Bangalore',
-    summary:
-      'Champions of a 72-hour chemistry contest spanning theory, experiment and concept presentation.'
+    summary: 'Won a 72-hour chemistry contest spanning theory, experiment and presentation.'
   },
   {
     id: 'bengal-chem-quiz',
     sortKey: 2025.82,
     when: '2025',
     kind: 'award',
-    title: 'All Bengal Chemistry Quiz – 2nd Runners Up',
-    org: 'Presidency University'
+    title: 'All Bengal Chemistry Quiz – Second Runner-up',
+    org: 'Presidency University',
+    summary: 'Second runner-up in the All Bengal Chemistry Quiz.'
   },
   {
     id: 'qiskit-fallfest',
@@ -464,7 +479,7 @@ export const milestones = [
     title: 'Organiser, Qiskit Fallfest 2025',
     org: 'Sponsored by IBM Quantum',
     summary:
-      'Ran the local chapter of Qiskit Fallfest, one of 150 institutes selected globally, with hands-on Qiskit SDK and quantum computing workshops.'
+      'Organised the local chapter of Qiskit Fallfest, one of 150 institutes selected globally and sponsored by IBM Quantum, with hands-on workshops on the Qiskit SDK and quantum computing fundamentals.'
   },
   {
     id: 'fire-2025',
@@ -472,12 +487,13 @@ export const milestones = [
     when: '2025',
     kind: 'publication',
     title: 'Hierarchical Opinion Classification using Large Language Models',
-    org: 'FIRE 2025',
+    org: 'FIRE 2025 Working Notes (CEUR-WS)',
     summary:
-      'Parameter-efficient fine-tuning of Gemma with a custom two-layer classification head and class-weighted cross-entropy loss.',
+      'Parameter-efficient fine-tuning of Gemma-1B, updating only the final transformer block, normalisation and output layers, with a custom two-layer classification head and class-weighted cross-entropy against class imbalance.',
     bullets: [
-      'Reformulated a three-level opinion hierarchy into an 8-class flat scheme to handle data imbalance.',
-      'Compared selective fine-tuning against instruction tuning under tight compute constraints.'
+      'Authors: S. Banerji Seal, A. Mishra, U. Ghosh.',
+      'Recast the three-level opinion hierarchy as an 8-class flat scheme.',
+      'Compared selective fine-tuning with instruction-tuning under compute constraints.'
     ],
     tags: ['Gemma', 'PEFT', 'Classification'],
     links: [{ label: 'Paper', url: 'https://ceur-ws.org/Vol-4173/T10-3.pdf' }]
@@ -490,33 +506,60 @@ export const milestones = [
     title: 'Open Curricula – C, Python and Shaders',
     org: 'Open-source teaching resources',
     summary:
-      'Three full courses released publicly: a 20-module C curriculum, a Python course, and a GPU shader series.',
+      'Three open courses: a 20-module C curriculum, a Python course for beginners, and a GPU shader series with an interactive WebGL editor.',
     bullets: [
-      'C: fundamentals through network programming, machine learning in C, GDB debugging and GTK4 GUI development.',
-      'Python: core concepts through to local LLM deployment, with interactive notebooks and database integration.',
-      'Shaders: eleven progressive lessons on OpenGL, GLSL, the graphics pipeline, Vulkan and audio-reactive shaders.'
+      'C (2025): 20 modules from fundamentals to network programming, machine learning and GUI development with GTK4.',
+      'Python (2025): core concepts through to local LLM deployment, with interactive notebooks, real-world projects and database integration.',
+      'Shaders (2026): 11 progressive lessons on OpenGL and GLSL, the graphics pipeline, an introduction to Vulkan and audio-reactive shaders, with 15+ worked shaders and C/C++ host implementations.'
     ],
     links: [
       { label: 'C course', url: 'https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners' },
       { label: 'Python course', url: 'https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners' },
-      { label: 'Shaders', url: 'https://github.com/Shuvam-Banerji-Seal/shaders-for-beginners' }
+      { label: 'Shaders', url: 'https://github.com/Shuvam-Banerji-Seal/shaders-for-beginners' },
+      { label: 'Shaders site', url: 'https://shuvam-banerji-seal.github.io/shaders-for-beginners/' }
+    ]
+  },
+  {
+    id: 'animemate',
+    sortKey: 2025.97,
+    when: '2025 – 2026',
+    kind: 'project',
+    title: 'AnimeMate',
+    org: 'Android app (Kotlin)',
+    summary:
+      'A swipe-based recommender for anime, manga and light novels on the MyAnimeList API, with a Twitter/X-inspired recommendation engine.',
+    tags: ['Kotlin', 'Android', 'MyAnimeList API'],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/AnimeMate' },
+      { label: 'Site', url: 'https://shuvam-banerji-seal.github.io/AnimeMate/' }
     ]
   },
   {
     id: 'uidai-hackathon',
     sortKey: 2026.05,
-    when: 'January 2026',
+    when: 'January – May 2026',
     kind: 'hackathon',
-    title: 'UIDAI Data Hackathon 2026 – 1st Prize (₹2,00,000)',
-    org: 'UIDAI, NIC and MeitY, Government of India',
+    title: 'UIDAI Data Hackathon 2026 – 1st Prize (INR 200,000)',
+    org: 'UIDAI, NIC and MeitY',
     summary:
-      'First prize in the national hackathon for data-driven analysis of Aadhaar enrolment and update datasets.',
+      'Won the national Aadhaar data hackathon among 5,000+ submissions from nearly 15,000 registered teams.',
     bullets: [
-      'Surfaced meaningful patterns and predictive indicators for system improvements.'
+      '30 projects shortlisted and 15 finalist teams assessed by the jury.',
+      'Team drawn from IISER Kolkata and the Institute of Engineering and Management (IEM), Kolkata.',
+      'Analysed Aadhaar enrolment and biometric-update patterns across regions, states and demographic groups, with predictive indicators and service-delivery recommendations.'
     ],
-    tags: ['1st Prize', 'Government of India'],
+    tags: ['1st Prize', 'INR 200,000', 'UIDAI · NIC · MeitY'],
     links: [
-      { label: 'Challenge', url: 'https://event.data.gov.in/challenge/uidai-data-hackathon-2026/' }
+      { label: 'Challenge', url: 'https://event.data.gov.in/challenge/uidai-data-hackathon-2026/' },
+      { label: 'PIB', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168' },
+      {
+        label: 'UIDAI',
+        url: 'https://uidai.gov.in/en/media-resources/media/aadhaar-in-prints/19821-uidai-data-hackathon-2026-showcases-data-driven-innovations-for-inclusive-governance.html'
+      },
+      {
+        label: 'The Tribune',
+        url: 'https://www.tribuneindia.com/news/business/uidai-data-hackathon-2026-highlights-student-led-digital-identity-innovations/'
+      }
     ]
   },
   {
@@ -525,12 +568,13 @@ export const milestones = [
     when: 'ECIR 2026',
     kind: 'publication',
     title: 'AgriIR: A Scalable Framework for Domain-Specific Knowledge Retrieval',
-    org: 'Accepted to the ECIR 2026 IR for Good track',
+    org: 'ECIR 2026, IR for Good track',
     summary:
-      'A six-stage configurable retrieval-augmented generation framework with deterministic citations, built for agricultural knowledge accessibility in developing regions.',
+      'A configurable six-stage RAG framework with deterministic citations, for agricultural knowledge access in developing regions.',
     bullets: [
-      'Authors: Shuvam Banerji Seal, Aheli Poddar, Alok Mishra, Dr. Dwaipayan Roy.',
-      'Hybrid BM25 plus dense retrieval over FAISS with Ollama-served open-weight LLMs and domain-specific agents.'
+      'Authors: S. Banerji Seal, A. Poddar, A. Mishra, D. Roy.',
+      'Hybrid BM25 plus dense retrieval, domain-specific agents, FAISS and Ollama-served open-weight LLMs.',
+      'Released with a 15,247-entry open dataset.'
     ],
     tags: ['RAG', 'ECIR 2026', 'IR for Good'],
     links: [
@@ -540,35 +584,135 @@ export const milestones = [
     ]
   },
   {
+    id: 'ch5103-term-paper',
+    sortKey: 2026.15,
+    when: '2026',
+    kind: 'research',
+    title: 'CH5103 Term Paper',
+    org: 'Verification of a WIREs review of uncommon electronic configurations',
+    summary:
+      'Checked a WIREs review of uncommon electronic configurations derivation by derivation, and found a sign error and a citation error.',
+    bullets: [
+      '18 sections of derivations checked with PySCF, SymPy and exact diagonalisation.',
+      'Identities proved in Lean 4.',
+      'Presented as a 134-frame deck and a nearly three-hour narrated video.'
+    ],
+    tags: ['PySCF', 'SymPy', 'Lean 4', 'Electronic Structure'],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/CH5103_Term_Paper' },
+      { label: 'Site', url: 'https://shuvam-banerji-seal.github.io/CH5103_Term_Paper/' }
+    ]
+  },
+  {
+    id: 'solar-flare-aditya-l1',
+    sortKey: 2026.2,
+    when: '2026',
+    kind: 'project',
+    title: 'Solar-Flare Forecasting from Aditya-L1',
+    org: 'Bharatiya Antariksh Hackathon 2026',
+    summary:
+      'Solar-flare forecasters built on SoLEXS and HEL1OS X-ray light curves from Aditya-L1.',
+    bullets: [
+      '179 features, GPU-batched on an A100.',
+      'CatBoost, XGBoost and LightGBM forecasters, evaluated by TSS and AUC.'
+    ],
+    tags: ['Aditya-L1', 'CatBoost', 'XGBoost', 'LightGBM'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/ISRO-BAH-IISERK' }]
+  },
+  {
+    id: 'drone-video-3d',
+    sortKey: 2026.25,
+    when: '2026',
+    kind: 'project',
+    title: 'Drone Video to 3D Model',
+    org: 'Smart India Hackathon problem 26158 (NTRO)',
+    summary:
+      'Turns one video into a georeferenced textured mesh and point cloud on a single GPU.',
+    bullets: [
+      'Pipeline: RAFT-flow structure from motion, Depth Anything V2 and TSDF.',
+      'Exports OBJ, PLY, LAS, GeoTIFF and glTF.'
+    ],
+    tags: ['SfM', 'Depth Anything V2', 'TSDF', '3D Reconstruction'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/SIH_2D-to-3D' }]
+  },
+  {
     id: 'agriir-dataset',
     sortKey: 2026.3,
-    when: 'April 2026',
+    when: '2026',
     kind: 'dataset',
     title: 'AgriIR_dataset on Hugging Face',
-    org: 'CC-BY-4.0',
+    org: 'CC-BY-4.0 · released with the AgriIR paper (ECIR 2026)',
     summary:
-      '15,247 curated Indian agricultural knowledge entries with quality scores and domain metadata for crops, soils, regions and farming practices.',
+      '15,247 curated Indian agricultural knowledge entries with quality scores and domain metadata (crops, soils, regions, farming practices).',
     tags: ['Hugging Face', 'CC-BY-4.0', '15,247 entries'],
     links: [
-      { label: 'Dataset', url: 'https://huggingface.co/datasets/ShuvBan/AgriIR_dataset' }
+      { label: 'Dataset', url: 'https://huggingface.co/datasets/ShuvBan/AgriIR_dataset' },
+      { label: 'arXiv', url: 'https://arxiv.org/abs/2604.16353' }
+    ]
+  },
+  {
+    id: 'opngx',
+    sortKey: 2026.33,
+    when: '2026',
+    kind: 'project',
+    title: 'opngx – High-Speed Camera Footage Extractor',
+    org: 'C engine for Optronis high-speed-camera recordings',
+    summary:
+      "Extracts 50,000 frames in about 10 s, pixel-identical to the vendor's export.",
+    bullets: [
+      'Saturates all CPU cores with runtime SIMD dispatch.',
+      'Sub-pixel tracking and optical-trap analysis (MSD, PSD, stiffness).',
+      'Shipped as a CLI, a Tk GUI and a Python package for Linux and Windows.'
+    ],
+    tags: ['C', 'SIMD', 'Python'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/opngx' }]
+  },
+  {
+    id: 'rtl8852bd-bt-dkms',
+    sortKey: 2026.36,
+    when: '2026',
+    kind: 'project',
+    title: 'rtl8852bd-bt-dkms',
+    org: 'Linux Bluetooth driver patch (DKMS)',
+    summary:
+      'A patched Linux btrtl module, packaged with DKMS, that brings up Realtek RTL8852BD Bluetooth.',
+    bullets: ['Shipped as an Arch package, with an RFC patch to mainline.'],
+    tags: ['Linux Kernel', 'DKMS', 'Arch Linux'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/rtl8852bd-bt-dkms' }]
+  },
+  {
+    id: 'perlin-structure-search',
+    sortKey: 2026.4,
+    when: '2026',
+    kind: 'research',
+    title: 'Perlin Noise in Molecular Structure Search',
+    org: 'With V. R. K. Ganapathy',
+    summary:
+      'Tested bond-graph Perlin noise fields as basin-hopping torsion moves against correlation-matched Gaussian kicks.',
+    bullets: [
+      'Across 13 test suites, Perlin never won significantly.',
+      'Both favourable signals failed pre-registered re-tests.'
+    ],
+    tags: ['Basin Hopping', 'Structure Search', 'Pre-registration'],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/perlin-noise-molecular-search' }
     ]
   },
   {
     id: 'sycolex-dataset',
     sortKey: 2026.45,
-    when: 'June 2026',
+    when: '2026',
     kind: 'dataset',
     title: 'SycoLex on Hugging Face',
-    org: 'CC-BY-4.0 – under review, CIKM 2026 Resource Track',
+    org: 'CC-BY-4.0 · FIRE 2026 SYCO PHANCY resource',
     summary:
-      'A cross-jurisdictional benchmark for detecting sycophancy in LLM legal case reasoning.',
+      'An open benchmark for sycophancy in legal case reasoning across three jurisdictions, and the evaluation resource for the FIRE 2026 SYCO PHANCY shared task.',
     bullets: [
-      '1,954 real legal cases: US Supreme Court (300), Indian Supreme Court (1,500), Indian Consumer Courts (154).',
-      'Six sycophancy-inducing prompt variants with responses from five LLMs.',
-      'Paired LLM-as-Judge and human expert annotations.',
-      'The public evaluation resource for the FIRE 2026 SYCO PHANCY shared task.'
+      '1,954 legal cases: US Supreme Court (300), Indian Supreme Court (1,500), Indian Consumer Courts (154).',
+      'Six sycophancy-inducing prompt variants, five LLM response sets, and LLM-as-a-Judge and human expert annotations.',
+      'Tasks: text classification, text generation.'
     ],
-    tags: ['AI Safety', 'Legal AI', 'Benchmark'],
+    tags: ['AI Safety', 'Legal AI', 'Benchmark', 'CC-BY-4.0'],
     links: [{ label: 'Dataset', url: 'https://huggingface.co/datasets/ShuvBan/SycoLex' }]
   },
   {
@@ -577,16 +721,16 @@ export const milestones = [
     when: '2026 – Present',
     kind: 'project',
     title: 'Molecule3D / LAMMPS Web GUI',
-    org: 'Browser-native molecular simulation workbench (MIT)',
+    org: 'Browser-native LAMMPS workbench · open-source (MIT) · minimum viable product',
     summary:
-      'A complete LAMMPS workbench that runs entirely in the browser, GPU-accelerated and fully client-side, built to lower the entry barrier to molecular dynamics.',
+      'A LAMMPS workbench that runs entirely client-side in the browser, built to lower the entry barrier to molecular dynamics. All state stays local; nothing is uploaded.',
     bullets: [
-      'Script Builder: input decks as a drag-and-drop flowchart over a 186-command library covering the full general-command surface, locked by an automated coverage test against docs.lammps.org.',
-      'Re-imports existing in.* scripts back into editable form and exports SVG/PNG pipeline diagrams.',
-      'Compiler Helper: 27 CMake build options (Kokkos, GPU back end, heFFTe, OpenMP) turned into ready-to-run build scripts.',
-      'Structure Viewer: LAMMPS data, XYZ, PDB and CIF plus dump trajectories, with playback, in-browser MP4 capture and measurement tools.',
+      'Script Builder: a drag-and-drop flowchart over a 186-command library, checked against docs.lammps.org by an automated coverage test.',
+      'Round-trips existing in.* scripts into an editable flowchart and exports SVG/PNG pipeline diagrams.',
+      'Compiler Helper: 27 CMake build options turned into ready-to-run LAMMPS build scripts.',
+      'Structure Viewer: LAMMPS data, XYZ, PDB and CIF plus dump trajectories, with playback, MP4/WebM recording and distance, angle and dihedral measurement.',
       'Analysis: PBC-aware RDF g(r), MSD, density profiles and speed histograms with CSV export.',
-      'Stack: TypeScript, React, Three.js / React Three Fiber, WebGL, Vite, Vitest (143 tests), GitHub Actions.'
+      'Stack: TypeScript, React, Three.js / React Three Fiber, WebGL, Vite, Vitest (143 passing tests), GitHub Actions CI/CD.'
     ],
     tags: ['LAMMPS', 'Three.js', 'TypeScript', 'WebGL'],
     links: [
@@ -595,25 +739,33 @@ export const milestones = [
     ]
   },
   {
+    id: 'fernholz-spt',
+    sortKey: 2026.52,
+    when: 'Ongoing',
+    kind: 'project',
+    title: 'Fernholz Stochastic Portfolio Theory Library',
+    org: 'Open-source Python library',
+    summary:
+      'A Python library for Stochastic Portfolio Theory: diversity-weighted portfolios and relative arbitrage via stochastic calculus and continuous semimartingales.',
+    tags: ['Stochastic Calculus', 'Portfolio Theory', 'Python'],
+    links: [{ label: 'GitHub', url: 'https://github.com/XAheli/Fernholz-SPT' }]
+  },
+  {
     id: 'iiserkonnect',
     sortKey: 2026.55,
     when: '2026 – Present',
     kind: 'project',
     title: 'IISERKonnect – Campus Super-App',
-    org: 'Sole developer. In campus-wide testing with 2,000+ users at IISER Kolkata',
+    org: 'Sole developer · in campus-wide testing with 2,000+ users at IISER Kolkata',
     summary:
-      'One Android (Kotlin) and web application that unifies the entire IISER Kolkata intranet behind a single login.',
+      'One native Android (Kotlin, Jetpack Compose) and web application that unifies the IISER Kolkata intranet.',
     bullets: [
-      'WeLearn courses, files, assignment deadlines and attendance; mess transactions, budget analytics and daily menu.',
-      'Academic calendar and campus events; grade cards; the previous-year-question archive; student and administrative notice boards.',
-      'Library catalogue with live availability; the ePrints research archive; VoIP directory; TCP counter and MAC registration; network health dashboard.',
-      'Every service is a hand-written HTML parser (Kotlin/Jsoup, ported 1:1 to DOMParser on web) behind captcha-backed logins and a campus-only host allow-list. Credentials never leave the device.',
-      'Serverless Campus Chat over DTLS-encrypted WebRTC data channels.'
+      'WeLearn courses, files, deadlines and attendance; mess transactions and menu; academic calendar and events; grade cards; previous-year questions; notice boards; library catalogue; ePrints archive; VoIP directory; network tools.',
+      'Every campus service is a hand-written HTML parser (Kotlin/Jsoup on Android, ported 1:1 to DOMParser on web), with captcha-backed logins, per-session cookie jars and a strict campus-only host allow-list.',
+      'Serverless Campus Chat over WebRTC data channels: DTLS end-to-end encrypted, invite-code handshake, optional STUN for strict NATs.',
+      'Stack: Kotlin, Jetpack Compose, Jsoup, OkHttp, JavaScript (ES modules), Node.js companion proxy, WebRTC, Playwright end-to-end tests.'
     ],
-    tags: ['Kotlin', 'Jetpack Compose', 'WebRTC', '2,000+ users'],
-    links: [
-      { label: 'Web client', url: 'https://shuvam-banerji-seal.github.io/iiserkonnect-website/' }
-    ]
+    tags: ['Kotlin', 'Jetpack Compose', 'WebRTC', '2,000+ users']
   },
   {
     id: 'open-science-notes',
@@ -625,12 +777,14 @@ export const milestones = [
     summary:
       'Two open resources: a density functional theory knowledge base, and a beginner-to-running-simulation molecular dynamics course.',
     bullets: [
-      'DFT Notes: the many-body Schrödinger problem through Hartree-Fock, the Hohenberg-Kohn theorems, the Kohn-Sham equations and exchange-correlation functionals, each with runnable Python.',
-      'Molecular Simulation: statistical mechanics, force fields, MD integrators and thermostats versus Monte Carlo, NVE/NVT/NPT ensembles, and observables (RDF, MSD, VACF, free energy).'
+      'DFT Notes: from the many-body Schrödinger problem through Hartree–Fock, the Hohenberg–Kohn theorems, the Kohn–Sham equations and exchange-correlation functionals, each with runnable Python and generated plots, plus a Mermaid-driven knowledge graph of the chapter dependencies.',
+      'Introduction to Molecular Simulation (the most-starred public repository; Marp slide deck, concept notes and runnable examples): statistical mechanics and force fields through integrators, thermostats and barostats versus Monte Carlo, NVE/NVT/NPT ensembles, and observables (RDF, MSD, VACF, free energy).',
+      'Its reproducible LAMMPS simulations double as the demo trajectories for Molecule3D.'
     ],
-    tags: ['DFT', 'Quantum ESPRESSO', 'LAMMPS'],
+    tags: ['DFT', 'Molecular Dynamics', 'LAMMPS'],
     links: [
       { label: 'DFT Notes', url: 'https://shuvam-banerji-seal.github.io/DFT-notes/' },
+      { label: 'DFT Notes GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/DFT-notes' },
       {
         label: 'Molecular Simulation',
         url: 'https://github.com/Shuvam-Banerji-Seal/introduction-to-molecular-simulation'
@@ -643,9 +797,9 @@ export const milestones = [
     when: '1 – 2 August 2026',
     kind: 'talk',
     title: 'Invited Judge, Voice of Youth 2026 National Summit',
-    org: 'Raajkutir, Kolkata – national teen-led innovation summit supported by Mr. Harshavardhan Neotia',
+    org: 'Raajkutir, Kolkata – national teen-led innovation and leadership summit',
     summary:
-      'Judged shortlisted student teams presenting at the National Offline Summit in the technology and innovation domains, assessing technical depth, feasibility and demonstrated impact.'
+      'Judged shortlisted student teams in the technology and innovation domains on technical depth, feasibility and impact.'
   },
   {
     id: 'cbse-dld',
@@ -653,12 +807,12 @@ export const milestones = [
     when: 'August 2026',
     kind: 'talk',
     title: 'Guest Lecturer & Guest of Honour, CBSE District-Level Deliberation',
-    org: 'CBSE STEM DLD on Computational Thinking & AI, Abhinav Bharati High School, Kolkata District',
+    org: 'CBSE STEM DLD on Computational Thinking & AI, Abhinav Bharati High School, Kolkata',
     summary:
       'Invited by the Central Board of Secondary Education as an AI subject expert to address 64 teachers from 38 schools on "AI in the Real-World Context".',
     bullets: [
-      'What today\'s AI tools and services actually are, the next-token-prediction machinery underneath them, and how to teach with and about them responsibly.',
-      'The full 60-minute talk was released openly: an interactive 26-slide HTML deck and a matching LaTeX Beamer PDF, so attending schools can reuse the material.'
+      "What today's AI tools actually are, the next-token prediction underneath them, and how to teach with and about them responsibly.",
+      'The 60-minute talk is released openly, as an HTML slide deck and a LaTeX Beamer PDF, for reuse by attending schools.'
     ],
     tags: ['CBSE', '64 teachers', '38 schools'],
     links: [
@@ -681,40 +835,73 @@ export const milestones = [
     title: 'Track Co-organiser, FIRE 2026 SYCO PHANCY Shared Task',
     org: 'IISER Kolkata · Université de Bretagne Occidentale · University of Amsterdam',
     summary:
-      'Co-organising an international shared task on explainable AI in legal reasoning, from statute prediction to sycophancy detection.',
+      'Co-organising the shared-task track "Explainable AI in Legal Reasoning: From Statute Prediction to Sycophancy Detection", evaluating LLM interpretability and sycophancy detection in legal AI.',
     tags: ['FIRE 2026', 'Legal AI', 'Evaluation'],
     links: [{ label: 'Track site', url: 'https://sycolex.com/' }]
+  },
+  {
+    id: 'teaching-assistant',
+    sortKey: 2026.7,
+    when: '2026 – Present',
+    kind: 'teaching',
+    title: 'Teaching Assistant, IISER Kolkata',
+    org: 'CH4114 Molecular Simulation · CS3102 Introduction to Python Programming',
+    summary:
+      'Teaching assistant for CH4114 Molecular Simulation and CS3102 Introduction to Python Programming.',
+    bullets: [
+      'Incoming teaching assistant for the NPTEL course on Information Retrieval by Dr. Dwaipayan Roy.',
+      'CH4114 hands-on tutorials on reproducible simulation work: Git and GitHub, project organisation and uv-based Python environments.'
+    ],
+    tags: ['CH4114', 'CS3102', 'NPTEL'],
+    links: [
+      {
+        label: 'CH4114 tutorials',
+        url: 'https://github.com/Shuvam-Banerji-Seal/CH4114_Molecular_Simulation_Tutorials'
+      }
+    ]
+  },
+  {
+    id: 'peer-reviewer',
+    sortKey: 2026.75,
+    when: 'Present',
+    kind: 'talk',
+    title: 'Peer Reviewer – AAAI, ICWSM and WWW',
+    org: 'AAAI · ICWSM · ACM Web Conference',
+    summary:
+      'Peer reviewer for the AAAI Conference on Artificial Intelligence, the International AAAI Conference on Web and Social Media (ICWSM) and the ACM Web Conference (WWW).',
+    tags: ['AAAI', 'ICWSM', 'WWW']
   },
   {
     id: 'thesis-lean',
     sortKey: 2026.8,
     when: '2026 – Present',
     kind: 'research',
-    title: "Master's Thesis I – Gray Codes, Karnaugh Maps and Lean 4",
-    org: 'BS-MS Thesis, IISER Kolkata',
+    title:
+      "Master's Thesis I – Gray-Code and Karnaugh-Map Structure of Nucleic-Acid and Protein Sequences, in Lean 4",
+    org: 'BS-MS Thesis (ongoing), IISER Kolkata',
     summary:
-      'Encoding DNA, RNA and protein sequences into binary sequence space and arranging the codewords on Gray-code orderings and Karnaugh maps, so that adjacency in the map is a single-symbol mutation in the sequence.',
+      'DNA, RNA and protein sequences encoded in binary space on Gray-code orderings and Karnaugh maps, so that adjacency in the map is a single-symbol mutation in the sequence.',
     bullets: [
       'Extracting the binary relations, symmetries and distance structure induced by the encoding.',
-      'Testing whether that structure predicts biologically meaningful patterns: codon degeneracy, mutation neighbourhoods, amino-acid physicochemical classes.',
-      'Formalising and machine-checking every theorem in Lean 4 with Mathlib, giving fully rigorous proofs of the correspondence between the combinatorial formulation and real genomic sequences.'
+      'Testing whether that structure predicts codon degeneracy, mutation neighbourhoods and amino-acid physicochemical classes.',
+      'Formalising the results in Lean 4 (Mathlib), with the aim of machine-checking every theorem, for fully rigorous proofs that the combinatorial formulation matches real genomic sequences.'
     ],
-    tags: ['Lean 4', 'Formal Verification', 'Gray Code', 'Genomics'],
-    links: []
+    tags: ['Lean 4', 'Mathlib', 'Gray Code', 'Genomics']
   },
   {
     id: 'thesis-moe',
     sortKey: 2026.85,
     when: '2026 – Present',
     kind: 'research',
-    title: "Master's Thesis II – Mixture-of-Experts Transformer for RNA Structure",
-    org: 'BS-MS Thesis, IISER Kolkata',
+    title:
+      "Master's Thesis II – A Transformer Mixture-of-Experts Model for RNA / Nucleic-Acid Structure Prediction",
+    org: 'BS-MS Thesis (ongoing), IISER Kolkata',
     summary:
-      'A sparse Mixture-of-Experts transformer for nucleic-acid secondary and tertiary structure prediction, routing distinct structural motifs to specialised experts at a fixed inference budget.',
+      'A sparse Mixture-of-Experts transformer for RNA secondary and tertiary structure that routes helices, loops and pseudoknots to specialised experts at a fixed inference budget.',
     bullets: [
-      'Sequence-to-structure pipeline: nucleotide tokenisation, evolutionary/MSA features, geometry-aware attention.',
+      'End-to-end sequence-to-structure pipeline: nucleotide tokenisation, evolutionary (MSA) features, geometry-aware attention.',
       'Distance-map and torsion-angle prediction heads with structure-quality losses.',
-      'Multi-GPU distributed training in mixed precision, with systematic ablation of routing strategies and expert counts.'
+      'Multi-GPU, mixed-precision training on public RNA structure benchmarks, with ablations of routing strategies and expert counts.'
     ],
     tags: ['Mixture-of-Experts', 'Transformers', 'RNA', 'PyTorch']
   },

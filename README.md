@@ -40,7 +40,7 @@ links, the same keywords.
 - **Flagship software:**
   [Molecule3D / LAMMPS Web GUI](https://shuvam-banerji-seal.github.io/lammps-web-gui/)
   (browser-native molecular simulation workbench) and
-  [IISERKonnect](https://shuvam-banerji-seal.github.io/iiserkonnect-website/)
+  IISERKonnect
   (campus super-app, in campus-wide testing with 2,000+ users).
 - **Awards:** 1st Prize, **UIDAI Data Hackathon 2026** (₹2,00,000; won among
   5,000+ submitting teams) · Capital One Launchpad Top 14 of 5,073.
@@ -69,8 +69,9 @@ to rebalance – check the page count after every change.
 
 ## Interactive CV
 
-[`cv-explorer/`](cv-explorer/) renders the same CV as a walkable Three.js road:
-every milestone stands beside it in chronological order.
+[`cv-explorer/`](cv-explorer/) turns the same CV into a small Three.js game:
+drive a nanocar across a C60 molecule and find a beacon for every entry. The
+codex and a plain-text view keep the whole CV readable without playing.
 
 Live at <https://shuvam-banerji-seal.github.io/My-CV/>, deployed by GitHub
 Actions on every push to `main` that touches `cv-explorer/`.

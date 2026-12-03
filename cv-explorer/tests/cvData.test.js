@@ -91,9 +91,8 @@ describe('orderedMilestones', () => {
     expect(milestones.map((m) => m.id).join(',')).toBe(before);
   });
 
-  it('starts at school and ends at the expected graduation', () => {
+  it('ends at the expected graduation', () => {
     const ordered = orderedMilestones();
-    expect(ordered[0].kind).toBe('education');
     expect(ordered[ordered.length - 1].id).toBe('graduation');
   });
 });
@@ -105,6 +104,26 @@ describe('timelineYears', () => {
     for (let i = 1; i < years.length; i++) {
       expect(years[i]).toBeGreaterThan(years[i - 1]);
     }
+  });
+});
+
+describe('privacy and editorial decisions', () => {
+  const text = JSON.stringify({ profile, milestones });
+
+  it('does not link the IISERKonnect site, which stays private until the institute allows it', () => {
+    expect(text).not.toMatch(/iiserkonnect-website/i);
+  });
+
+  it('does not link the private legal-RAG repository', () => {
+    expect(text).not.toMatch(/CCA-2015-LLM/);
+  });
+
+  it('leaves out papers that are under review or not yet submitted', () => {
+    expect(text).not.toMatch(/under review|CIKM|SALIEP/i);
+  });
+
+  it('lists WWW among the peer-reviewed venues', () => {
+    expect(text).toMatch(/WWW/);
   });
 });
 
