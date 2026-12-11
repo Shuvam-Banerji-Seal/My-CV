@@ -170,7 +170,7 @@ export const milestones = [
     org: 'Chemistry Major with Computer Science Minor',
     summary:
       'The BS-MS dual degree at the Indian Institute of Science Education and Research Kolkata, now in its fifth year: where the computational chemistry and the AI/ML strands of this CV converge.',
-    tags: ['CGPA 8.2/10']
+    tags: ['CGPA 8.1/10']
   },
   {
     id: 'reliance-scholar',
@@ -304,7 +304,7 @@ export const milestones = [
     links: [
       { label: 'ChemActiva', url: 'https://chemactiva.com/' },
       { label: 'Anicon 3.0', url: 'https://anicon3.github.io/' },
-      { label: 'EFAML', url: 'https://shuvam-banerji-seal.github.io/EFAML_WEB/index.html' }
+      { label: 'EFAML', url: 'https://github.com/Shuvam-Banerji-Seal/EFAML_WEB' }
     ]
   },
   {
@@ -429,7 +429,6 @@ export const milestones = [
     ],
     tags: ['RAG', 'LangChain', 'Team Fibonacci'],
     links: [
-      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/Answering_Agriculture' },
       { label: 'Launchpad', url: 'https://capitalone.hackerearth.com/' }
     ]
   },
@@ -553,8 +552,8 @@ export const milestones = [
       { label: 'Challenge', url: 'https://event.data.gov.in/challenge/uidai-data-hackathon-2026/' },
       { label: 'PIB', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168' },
       {
-        label: 'UIDAI',
-        url: 'https://uidai.gov.in/en/media-resources/media/aadhaar-in-prints/19821-uidai-data-hackathon-2026-showcases-data-driven-innovations-for-inclusive-governance.html'
+        label: 'Akashvani News',
+        url: 'https://newsonair.gov.in/uidai-data-hackathon-2026-showcases-innovative-student-led-governance-solutions/'
       },
       {
         label: 'The Tribune',
@@ -573,7 +572,8 @@ export const milestones = [
       'A configurable six-stage RAG framework with deterministic citations, for agricultural knowledge access in developing regions.',
     bullets: [
       'Authors: S. Banerji Seal, A. Poddar, A. Mishra, D. Roy.',
-      'Hybrid BM25 plus dense retrieval, domain-specific agents, FAISS and Ollama-served open-weight LLMs.',
+      'Dense retrieval over a FAISS index combined with filtered web search, domain-specific agents and Ollama-served open-weight LLMs.',
+      'With an open 27B model, rated statistically level with ChatGPT-4o by 30 human annotators over 191 queries; 73% of its citations judged perfect.',
       'Released with a 15,247-entry open dataset.'
     ],
     tags: ['RAG', 'ECIR 2026', 'IR for Good'],
@@ -748,7 +748,6 @@ export const milestones = [
     summary:
       'A Python library for Stochastic Portfolio Theory: diversity-weighted portfolios and relative arbitrage via stochastic calculus and continuous semimartingales.',
     tags: ['Stochastic Calculus', 'Portfolio Theory', 'Python'],
-    links: [{ label: 'GitHub', url: 'https://github.com/XAheli/Fernholz-SPT' }]
   },
   {
     id: 'iiserkonnect',
