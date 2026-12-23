@@ -1,41 +1,36 @@
-# Makefile for building Shuvam_Banerji_Seal_CV.tex using pdflatex
-# Usage:
-#   make        -> build PDF
-#   make view   -> build PDF and open it
-#   make clean  -> remove intermediate files (aux, log, etc.)
-#   make distclean -> remove intermediate files and the PDF
+# Builds the three CVs with LuaLaTeX. Content: cv-content.tex. Design: cv.sty.
+#   make            -> build all three PDFs
+#   make view       -> build, then open the full CV
+#   make logo       -> redraw assets/logo (needs Python with fontTools, and rsvg-convert)
+#   make clean      -> remove intermediate files (aux, log, etc.)
+#   make distclean  -> remove intermediate files and the three PDFs
 
-TEX = Shuvam_Banerji_Seal_CV.tex
-PDF = $(TEX:.tex=.pdf)
-LATEX = pdflatex
-LATEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error
+FULL = Shuvam_Banerji_Seal_CV.pdf
+CVS = $(FULL) Shuvam_Banerji_Seal_CV_3page.pdf Shuvam_Banerji_Seal_CV_2page.pdf
+LATEX = lualatex -interaction=nonstopmode -halt-on-error -file-line-error
 
-# Default target
-all: $(PDF)
+all: $(CVS)
 
-$(PDF): $(TEX)
-	@echo "Building $(PDF) from $(TEX)"
-	$(LATEX) $(LATEXFLAGS) $(TEX) >/dev/null || (echo "pdflatex failed"; exit 1)
-	# Run a second time to resolve references / table of contents etc.
-	$(LATEX) $(LATEXFLAGS) $(TEX) >/dev/null || (echo "pdflatex failed on second run"; exit 1)
-	@echo "Built $(PDF)"
+# Two passes: the second settles the page count in the footer and the PDF outline.
+$(CVS): %.pdf: %.tex cv-content.tex cv.sty assets/logo/sbs-mark.pdf
+	@$(LATEX) $< >/dev/null && $(LATEX) $< >/dev/null \
+		|| { echo "$< failed; see $*.log"; grep -m1 -A3 ':[0-9]*: ' $*.log; exit 1; }
+	@echo "Built $@"
 
-# Open the generated PDF (Linux xdg-open by default)
-view: $(PDF)
-	@if command -v xdg-open >/dev/null 2>&1; then xdg-open $(PDF) &>/dev/null & true; \
-	echo "Opened $(PDF) with xdg-open"; else \
-		echo "Please open $(PDF) with your PDF viewer (xdg-open not found)"; fi
+# Open the full CV (Linux xdg-open by default)
+view: $(FULL)
+	@if command -v xdg-open >/dev/null 2>&1; then xdg-open $(FULL) >/dev/null 2>&1 & \
+	else echo "Please open $(FULL) with your PDF viewer (xdg-open not found)"; fi
 
-# Remove LaTeX intermediate files but keep PDF
+logo:
+	python3 assets/logo/make_logo.py
+
+# Remove LaTeX intermediate files but keep the PDFs
 clean:
-	@echo "Removing LaTeX intermediate files..."
 	rm -f *.aux *.log *.out *.toc *.lof *.lot *.fls *.fdb_latexmk *.synctex* *.bcf *.run.xml *.blg *.bbl
-	@echo "Done."
 
-# Remove everything including the generated PDF
+# Remove everything that make builds
 distclean: clean
-	@echo "Removing generated PDF..."
-	rm -f $(PDF)
-	@echo "Done."
+	rm -f $(CVS)
 
-.PHONY: all view clean distclean
+.PHONY: all view logo clean distclean

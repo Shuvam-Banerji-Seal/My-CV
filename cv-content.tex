@@ -1,0 +1,262 @@
+%% cv-content.tex: every entry of all three CVs, written once.
+%%
+%% The number in [ ] is the shortest CV an entry appears in:
+%%   [2] two-page, three-page and full (also the default when there is no number)
+%%   [3] three-page and full
+%%   [9] full only
+%% \more{...} adds detail in the full CV only.
+%%
+%% Editorial rules:
+%%   - Start-ups, then Software and data (starting on page one), then Honours. Education comes
+%%     last, followed only by References.
+%%   - The short CVs keep to six projects. Courses developed lists only these five:
+%%     thermodynamics, molecular simulation, DFT, C and Python.
+%%   - No prize money: link the winners' page instead. No graduation year in the header.
+%%   - Left out on purpose: the Perlin-noise study, the Aditya-L1 project and the CH5103 review.
+%%   - Papers under review stay out of the two- and three-page CVs, double-blind submissions
+%%     are never named, and IISERKonnect is never linked.
+
+\newcommand\cvtagline{Computational chemistry, information retrieval,\\and the software that connects them.}
+\newcommand\cvdegree{Fifth-year BS-MS student at IISER Kolkata}
+\newcommand\cvcontact{%
+  \contact{Email}{\faEnvelope}{sbs22ms076@iiserkol.ac.in}{mailto:sbs22ms076@iiserkol.ac.in}
+  \contact{Website}{\faGlobe}{shuvam-banerji-seal.github.io}{https://shuvam-banerji-seal.github.io}
+  \contact{GitHub}{\faGithub}{Shuvam-Banerji-Seal}{https://github.com/Shuvam-Banerji-Seal}
+  \contact{Hugging Face}{\brandlogo{huggingface}}{ShuvBan}{https://huggingface.co/ShuvBan}
+  \contact{LinkedIn}{\faLinkedin}{mastersbs}{https://www.linkedin.com/in/mastersbs}
+  \contact{ORCID}{\faOrcid}{0009-0000-0714-569X}{https://orcid.org/0009-0000-0714-569X}
+  \contact{Profile}{\brandlogo{googlescholar}}{Google Scholar}{https://scholar.google.com/citations?user=xaT70ZsAAAAJ}}
+
+\cvheader
+
+\lineitem{Interests}{\ifnum\cvlevel<3 RNA structure, molecular simulation, retrieval-augmented generation, LLM evaluation, formal proof\else
+  Electronic structure and molecular simulation; machine learning for RNA; retrieval and RAG; LLM evaluation and AI safety; machine-checked proof; information theory of biological sequences\fi}
+
+%% --------------------------------------------------------------- Publications
+\sect{Publications}
+
+\entry{\venue{ECIR 2026}}{AgriIR: A Scalable Framework for Domain-Specific Knowledge Retrieval}
+  {\links{\link{DOI}{https://doi.org/10.1007/978-3-032-21324-2_37}\nextlink\link{arXiv}{https://arxiv.org/abs/2604.16353}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/AgriIR}\nextlink\link{Data}{https://huggingface.co/datasets/ShuvBan/AgriIR_dataset}}}
+  {\me, A.~Poddar, A.~Mishra, D.~Roy. Answers agricultural questions and cites its sources. On an open 27B model, 30 annotators rated it close to ChatGPT-4o.%
+   \more[3]{ It scored 0.820 against 0.840 over 191 queries, not a significant difference (\textit{p}~=~0.49); 73\% of its citations were judged perfect.}}
+
+\entry{\venue{FIRE 2026}}{Overview of the SYCOLEX Track at FIRE 2026: Explainable AI in Legal Reasoning}
+  {\links{\link{Site}{https://sycolex.com/}}}
+  {\me*, S.~Adhikary*, L.~Ermakova, J.~Kamps, K.~Ghosh (*equal contribution). Shared-task overview, presented December 2026.}
+
+\entry{\venue{FIRE 2026}}{Cross Once, Verify Everything: Parallel Clause Verification for Crosslingual Deep Search}{}
+  {\me, with A.~Anand and M.~Rathee. MAST shared task, presented December 2026.}
+
+\entry{\venue{FIRE 2025}}{Hierarchical Opinion Classification using Large Language Models}
+  {\links{\link{Paper}{https://ceur-ws.org/Vol-4173/T10-3.pdf}}}
+  {\me, A.~Mishra, U.~Ghosh. Tunes only the last block and a small head of Gemma-1B.\more[3]{ A three-level opinion hierarchy recast as eight classes, with a loss weighted for their imbalance.}}
+
+\entry{\venue{TREC 2024}}{IISERK@ToT\_2024: Query Reformulation and Layered Retrieval for Tip-of-Tongue Items}
+  {\links{\link{Paper}{https://trec.nist.gov/pubs/trec33/papers/IISER-K.tot.pdf}}}
+  {S.~Adhikary*, \me*, S.~Sar, D.~Roy (*equal contribution). Recall@1000 of 0.8067.\more[3]{ A language model rewrites the query in four steps, over two layers of BM25.}}
+
+%% ------------------------------------------------------------------- Research
+\sect{Research}
+
+\entry{2026--2027}{Master's thesis project: RNA structure from sequence}{}
+  {With \link{Dr Susmita Roy}{https://www.iiserkol.ac.in/web/faculty-details/susmita-roy}. A transformer with separate experts for helices, loops and pseudoknots.%
+   \more[3]{ Inputs are nucleotide tokens and evolutionary (MSA) features; geometry-aware attention feeds distance-map and torsion-angle heads. Multi-GPU training on public RNA benchmarks, with routing ablations.}}
+
+\entry{2026--2027}{Master's thesis project: sequence space in Lean 4}{}
+  {Formal proofs about maps of DNA, RNA and protein in which neighbours are one mutation apart.%
+   \more[3]{ Built on Gray codes and Karnaugh maps; tests whether their symmetries predict codon degeneracy, mutation neighbourhoods and amino-acid classes.}}
+
+\entry[9]{2024--}{DFT study of [VO(SALIEP)(DTP)] as a water-reduction catalyst}{}
+  {With \link{Dr Soumyajit Roy}{https://soumyajit-roy.com/}. B3LYP in Gaussian: frontier orbitals, transition states and the reaction pathway. Manuscript in preparation.}
+
+\entry{2025}{Hybrid RAG with verifiable citations}{}
+  {With \link{Dr Dwaipayan Roy}{https://dwaipayanroy.github.io/}. BM25 and dense retrieval over institute documents, with inline citations.%
+   \more[3]{ Qwen3-4B embeddings in FAISS, fused with BM25 by reciprocal rank.}}
+
+\entry{May--Jul 2025}{Research intern, HistoXai (Astroloop Technologies), Bangalore}{}
+  {Compared 30+ open-source tools that check the quality of histopathology slides\more[3]{, among them HistoQC, PathProfiler, GrandQC, HistoROI and FASTPathology}.}
+
+\entry[3]{2024}{Retrieval for tip-of-the-tongue queries}{}
+  {With Dr Dwaipayan Roy. Layered BM25 in Lucene that narrows the search domain as it goes, with LLM query expansion; on par with a modified DPR.}
+
+%% ------------------------------------------------------------------- Start-ups
+\sect{Start-ups}
+
+\lineitem{2025--}{\lead{Co-founder and CTO, UnderWater AI}: underwater image enhancement for marine research\tail{\links{\link{Site}{https://underwater-ai.github.io/}}}}
+\lineitem{2025--}{\lead{Co-founder and lead developer, iFiNN}: trading alerts for stocks, crypto and mutual funds\tail{\links{\link{Site}{https://synapse-iiserk.github.io/}}}}
+\lineitem{}{Both funded by MeitY Startup Hub (GENESIS) and incubated at the RISE Foundation, IISER Kolkata}
+
+%% ---------------------------------------------------------- Software and data
+\sect{Software and data}
+
+\entry{2025--}{Molecule3D: LAMMPS in the browser}
+  {\links{\link{Live}{https://shuvam-banerji-seal.github.io/lammps-web-gui/}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/lammps-web-gui}}}
+  {Runs LAMMPS scripts on WebGPU or CPU threads, with nothing to install. Checked against native LAMMPS on 2,700+ cases; covers 714 of its 868 example scripts\more{ (each tested for five steps)}.%
+   \more[3]{ Also a visual script builder, a build helper and a 3D viewer with RDF and MSD analysis. TypeScript, Three.js.}}
+
+\entry{2026}{TAREEKH: three decades of Indian news}
+  {\links{\link{Data}{https://huggingface.co/datasets/ShuvBan/tareekh}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/tareekh}}}
+  {635,965 stories from 83 outlets, each with evidence for its date, and three benchmarks\more[3]{: dating, wire attribution and retrieval over time}.%
+   \more[3]{ With S.~Datta, G.~Singh, Y.~Sajjan and D.~Roy.}\more{ Paper under review at the resource track of The Web Conference 2027.}}
+
+\entry{2026}{SycoLex: sycophancy in legal reasoning}
+  {\links{\link{Data}{https://huggingface.co/datasets/ShuvBan/SycoLex}}}
+  {1,954 US and Indian court cases: do language models side with the user over the law?\more[3]{ Six prompts that invite agreement, five models, and labels from experts and an LLM judge.}\more{ CC-BY-4.0.}}
+
+\entry{2026--}{IISERKonnect, the IISER Kolkata campus app}{}
+  {Courses, mess, grades and library in one Android and web app. Built solo; 2,000+ test users.%
+   \more[3]{ Kotlin and Jetpack Compose, with hand-written parsers and an encrypted peer-to-peer chat over WebRTC.}}
+
+\entry{2026}{Concept Atlas: British moral philosophy, 1650--1823}
+  {\links{\link{Data}{https://huggingface.co/datasets/ShuvBan/bmoral-corpus}\nextlink\link{Code}{https://github.com/suchanadatta/Concept-Atlas}}}
+  {With S.~Datta, D.~Roy and R.~Boeker. 5,343 concepts from 197 sources, each tied to a quotation.\more{ Searchable, with 28,140 typed relations and 11,675 claims; code, scans and OCR are public.}}
+
+\entry{2026}{opngx: high-speed camera footage, pixel for pixel}
+  {\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/opngx}}}
+  {Extracts 50,000 Optronis frames in about 10 seconds, identical to the vendor's export.%
+   \more[3]{ C engine, Python package and desktop studio, with sub-pixel tracking and optical-trap analysis.}}
+
+\entry[9]{2026}{Drone video to 3D model}
+  {\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/SIH_2D-to-3D}}}
+  {One flight video to a textured mesh on one GPU, georeferenced when a GPS log is given. For Smart India Hackathon 2026.%
+   \more{ Structure from motion on RAFT optical flow, Depth Anything V2 fill and TSDF fusion; exports OBJ, PLY, LAS, GeoTIFF and glTF.}}
+
+\entry[9]{2026}{rtl8852bd-bt-dkms: a Linux Bluetooth driver patch}
+  {\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/rtl8852bd-bt-dkms}}}
+  {Makes a Realtek chip work where mainline Linux cannot\more{; packaged for Arch, with an RFC kernel patch}.}
+
+\entry[9]{2026}{modern-design.md}
+  {\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/modern-design.md}}}
+  {Design specifications of 36 websites, written so that people and coding agents can rebuild from them.}
+
+\entry[9]{2026}{Gmail Storage Lens}
+  {\links{\link{Live}{https://shuvam-banerji-seal.github.io/gmail-drive-storage-lens/}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/gmail-drive-storage-lens}}}
+  {Shows what fills a Gmail and Drive account and cleans it safely, entirely in the browser.}
+
+\entry[9]{2025--2026}{AnimeMate}
+  {\links{\link{Site}{https://shuvam-banerji-seal.github.io/AnimeMate/}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/AnimeMate}}}
+  {Android app that recommends anime, manga and light novels by swiping. Kotlin.}
+
+\entry[9]{2025}{C\textsubscript{60} in water, a course project}
+  {\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/Solvent-Structure-around-NanoParticles}}}
+  {LAMMPS solvation runs with AIREBO, and a surrogate model to predict unsampled conditions.}
+
+%% --------------------------------------------------------------------- Honours
+\breakin{2}
+\sect{Honours}
+
+\lineitem{2026}{\lead{First prize, UIDAI Data Hackathon}, out of 5,000+ teams nationwide%
+  \tail{\links{\link{Winners}{https://event.data.gov.in/challenge/uidai-data-hackathon-2026/\#tabs-winner_detail}\nextlink\link{Press}{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168}\more{\nextlink\link{Tribune}{https://www.tribuneindia.com/news/business/uidai-data-hackathon-2026-highlights-student-led-digital-identity-innovations/}}}}%
+  \more[3]{\\With A.~Poddar (lead) and A.~Mishra, on patterns in Aadhaar enrolment and biometric updates}}
+\lineitem{2025}{\lead{First, ChemEnigma}, 72-hour chemistry contest, IISc Bangalore}
+\lineitem{2025}{\lead{Top 14 of 5,073 teams, Capital One Launchpad}: a farming adviser in 20+ Indian languages%
+  \tail{\links{\link{Finalists}{https://capitalone.hackerearth.com/}}}\more[3]{\\Team Fibonacci; answers cite their sources, drawn from 15,000+ documents}}
+\lineitem[3]{2025}{\lead{Second runner-up, All Bengal Chemistry Quiz}, Presidency University}
+\lineitem{2024}{\lead{First in the GIAN track, StatusCode1}, IIIT Kalyani: plain-language patent search%
+  \tail{\links{\link{Project}{https://devfolio.co/projects/offline-document-based-form-filling-and-qnagenai-8ed6}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents}}}}
+\lineitem[3]{2024}{\lead{Zonal topper, Mimansa}, mathematics, IISER Pune}
+\lineitem{2023}{\lead{First in the MATLAB track, StatusCode0}, IIIT Kalyani: household-waste data analysis%
+  \tail{\links{\link{Project}{https://devfolio.co/projects/cycleit-a26a}}}}
+\lineitem{2023}{\lead{Reliance Foundation Undergraduate Scholar}, top 5,000 nationally}
+\lineitem[3]{2023}{\lead{Zonal runner-up, National Anveshika Experimental Skill Test}, IIT Kanpur\more{, with optics experiments built from household items}\tail{\links{\link{Experiments}{https://github.com/Shuvam-Banerji-Seal/NAEST_Sample_Experiments}}}}
+\lineitem{2022}{\lead{Entrance examinations}: top 0.1\% in JEE Main and Advanced, 0.06\% in IAT, 0.05\% in WBJEE}
+\lineitem[3]{2019}{\lead{Best Young Scientist Speaker}, nanotechnology, World Science Conference, Jadavpur University}
+
+%% ---------------------------------------------------------- Courses developed
+\sect{Courses developed}
+
+\lineitem{2026}{\lead{Thermodynamics Notes}: 20 interactive lectures after Buchdahl, with worked problems\tail{\links{\link{Site}{https://shuvam-banerji-seal.github.io/buchdahl-thermodynamics-notes/}\nextlink\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/buchdahl-thermodynamics-notes}}}}
+\lineitem{2026}{\lead{Introduction to Molecular Simulation}: from statistical mechanics to a running simulation\tail{\links{\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/introduction-to-molecular-simulation}}}}
+\lineitem{2026}{\lead{DFT Notes}: Schr\"odinger to exchange--correlation functionals, with runnable Python\tail{\links{\link{Site}{https://shuvam-banerji-seal.github.io/DFT-notes/}\nextlink\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/DFT-notes}}}}
+\lineitem{2025}{\lead{C Programming for Beginners}: 20 modules, up to networking and machine learning\tail{\links{\link{Site}{https://shuvam-banerji-seal.github.io/C-Programming-for-Beginners/}\nextlink\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners}}}}
+\lineitem{2025}{\lead{Python Course for Beginners}: from first steps to databases and local language models\tail{\links{\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners}}}}
+
+%% ------------------------------------------------- Teaching, talks and service
+\breakin{9}
+\sect{Teaching, talks and service}
+
+\lineitem{2026}{\lead{Co-organiser, SYCOLEX shared task, FIRE 2026}: 17 teams\more[3]{ in statute prediction, 8 in sycophancy detection}; gave the overview talk\more[3]{; organised with colleagues in Brest and Amsterdam}\tail{\links{\link{Results}{https://sycolex.com/pages/results.html}}}}
+\lineitem{Current}{\lead{Peer reviewer}: AAAI, ICWSM and The Web Conference}
+\lineitem{2026--}{\lead{Teaching assistant}: Molecular Simulation\more[3]{ (CH4114)}, Python Programming\more[3]{ (CS3102)}; next, \more[3]{Dr Dwaipayan Roy's course on }Information Retrieval (NPTEL)}
+\lineitem{Oct 2026}{\lead{Poster}, International Conference on Molecular Simulation (ICMS 2026), IISc Bangalore}
+\lineitem{Aug 2026}{\lead{Guest lecturer\more[3]{ and guest of honour}, CBSE District-Level Deliberation}: AI \more[3]{in the real-world context, }for 64 teachers from 38 schools\tail{\links{\link{Slides}{https://shuvam-banerji-seal.github.io/ai-in-real-world-context/}}}}
+\lineitem[3]{Aug 2026}{\lead{Judge}, Voice of Youth National Summit, Kolkata: student technology and innovation teams}
+\lineitem[3]{Aug 2025}{\lead{Talk}, Running and Optimising Local LLMs, Slashdot, IISER Kolkata}
+\lineitem[3]{Aug 2025}{\lead{Talk}, Sustainability, AI and Emerging Technologies, Valence Chemistry Club, IISER Kolkata}
+\lineitem[3]{Jul 2025}{\lead{Judge}, La Martiniere for Boys science fest, Kolkata: computer science events}
+
+%% ------------------------------------------------------------------ Leadership
+\sect{Leadership}
+
+\lineitem{2025--}{\lead{President, Slashdot}, IISER Kolkata's programming and design club; elected with 99\% approval\more[3]{; runs its workshops, hackathons and local-LLM sessions}\tail{\links{\link{Site}{https://slashdot-iiserk.github.io/}}}}
+\lineitem{Oct 2025}{\lead{Organiser, Qiskit Fall Fest}, one of 150 institutes worldwide, sponsored by IBM Quantum\more[3]{; taught hands-on Qiskit workshops}}
+\lineitem[3]{2025--}{\lead{Office bearer, Valence Chemistry Club}, IISER Kolkata}
+\lineitem[3]{2023--2025}{\lead{Event lead, Anicon 2.0 and 3.0}, science-fiction conventions with 500+ participants; also organised Supramolecular Discussions 2024 and GIAN courses on soft oxometalates and X-ray crystallography}
+\lineitem[3]{2020--}{\lead{Community}: COVID-19 relief coordinator (2020--21); mentor with the Ek-Pehal education initiative}
+\lineitem[3]{}{\lead{Also}: district-level debate and quiz finalist; Shotokan karate; fourth-year student of art and painting}
+
+%% ------------------------------------------------------------------- Other work
+\sect[3]{Other work}
+
+\lineitem[3]{2024--2025}{\lead{Freelance web developer}: \link{ChemActiva}{https://chemactiva.com/} (nanocellulose start-up), \link{Anicon~3.0}{https://anicon3.github.io/} and the \link{EFAML~lab}{https://github.com/Shuvam-Banerji-Seal/EFAML_WEB}}
+\lineitem[3]{2021--}{\lead{Technical consultant}: 50+ custom high-performance computers, from firmware to operating system}
+\lineitem[3]{2018--}{\lead{Private tutor}: computer science, physics, chemistry and English; 50+ students}
+\lineitem[3]{2020}{\lead{Contributing author}, \textit{MindScapes}, a creative anthology (ISBN 978-9389923209)\more{; writing workshops}}
+
+%% ------------------------------------------------------------ Earlier projects
+\sect[9]{Earlier projects}
+
+\lineitem[9]{2025--}{\lead{Stochastic portfolio theory library}: diversity-weighted portfolios in Python, in progress}
+\lineitem[9]{2025}{\lead{Legal document search}: retrieval-augmented answers with LLaMA-3.2, ChromaDB and Mistral OCR}
+\lineitem[9]{2025}{\lead{WeLearn bot in C}: multi-threaded course-file downloader with a GTK4 interface\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/welearnbot_in_C}}}}
+\lineitem[9]{2025}{\lead{Event coupons}: bulk QR-code email and live verification at the door\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/Automated-Event-Coupon-Sender-Email-and-Verification-Application}}}}
+\lineitem[9]{2025}{\lead{TCP monitor for Arch Linux}: systemd services that log connections per process\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/TCP-Count-Monitor-for-Arch-Linux}}}}
+\lineitem[9]{2024}{\lead{Canteen system}: moved IISER Kolkata's canteen software, used by 2,000+ people, to Django}
+\lineitem[9]{2024}{\lead{E-commerce app in C}: GTK4 and SQLite, with a BM25 chatbot, under Dr Kripabandhu Ghosh\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/CS3101-E-Commerce-App-in-C}}}}
+\lineitem[9]{2024}{\lead{Ray--Dutt and Bailar twists}: interactive 3D view of how coordination complexes rearrange\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/Ray-Dutt-and-Bailar-Twists-Simulator}}}}
+\lineitem[9]{2024}{\lead{Agentic database builder}: a language model designs the schema and checks the data\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/Agentic_Database_Builder}}}}
+\lineitem[9]{2024}{\lead{Wi-Fi channel optimiser}: scans, tests and picks the best channel on Linux\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/Wi-Fi-channel-optimizer}}}}
+\lineitem[9]{2024}{\lead{Smart India Hackathon entries}: court-case retrieval and air-quality mapping}
+\lineitem[9]{2023--2024}{\lead{Spherical harmonics visualiser}: atomic orbitals in 3D, in the browser\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/simple-spherical-harmonics-visualizer}}}}
+
+%% --------------------------------------------------------------------- Skills
+\breakin{9}
+\sect{Skills}
+
+\lineitem{Simulation}{LAMMPS, GROMACS, Gaussian, Quantum ESPRESSO, ORCA, VASP; DFT, MD, Monte Carlo\more[3]{; force fields (AIREBO, ReaxFF, EAM); RDF, MSD and free energies; VMD, OVITO, ASE, MDAnalysis}}
+\lineitem[3]{DFT}{Relaxation, band structure, DOS, phonons (Quantum ESPRESSO); B3LYP, transition states (Gaussian)}
+\lineitem{Machine learning}{PyTorch, transformers, mixture of experts, LoRA, multi-GPU training, Gaussian processes, XGBoost\more[3]{, TensorFlow, scikit-learn}}
+\lineitem{Retrieval, LLMs}{Lucene, BM25, FAISS, hybrid RAG, vLLM, Ollama, Hugging Face, LLM-as-a-judge evaluation\more[3]{, reciprocal rank fusion, query reformulation, ChromaDB, LangChain, agents, sycophancy and bias testing}}
+\lineitem[3]{Biomolecules}{RNA and protein structure prediction, sequence analysis, PyMOL, ChimeraX, AutoDock Vina\more{, PyDock}}
+\lineitem[3]{Formal methods}{Lean 4 and Mathlib, machine-checked proofs, Boolean algebra, Gray codes, combinatorics on words}
+\lineitem{Programming}{Python, C/C++, TypeScript, Kotlin, Java, Rust, Fortran, SQL, Bash, Lean 4 (Mathlib)}
+\lineitem{Systems, web}{Linux, CUDA, MPI, OpenMP, SLURM, Docker, GitHub Actions; React, Three.js, WebGPU, Android\more[3]{; CMake, Django, Flask, Node.js, WebRTC, PostgreSQL, MongoDB, SQLite; GTK4, Qt}}
+\lineitem{Laboratory}{UV-Vis, FTIR, XRD, TGA, DSC, GC-MS, fluorimetry, SEM, TEM, AFM\more[3]{, column chromatography}}
+\lineitem[3]{Python}{NumPy, SciPy, pandas, Matplotlib, Plotly, OpenCV; NLTK, spaCy, Selenium, BeautifulSoup, PyMuPDF, EasyOCR, Streamlit}
+\lineitem[3]{Android}{Jetpack Compose, Coroutines and Flow, Room, OkHttp, Jsoup}
+\lineitem[3]{Writing, design}{LaTeX, Beamer, Marp, Figma, Manim; technical writing}
+
+%% ------------------------------------------------------------------ Education
+\sect{Education}
+
+\entry{2022--2027}{BS-MS, Indian Institute of Science Education and Research (IISER) Kolkata}{\score{CGPA 8.1/10}}
+  {Five-year integrated master's: chemistry major, computer science minor.}
+
+\lineitem{2021--2022}{\lead{B.Sc.\ Honours in Physics}, University of Calcutta, first year only\tail{\score{CGPA 8.308/10}}}
+\lineitem[3]{2019--2021}{\lead{Higher Secondary} (WBCHSE), Jodhpur Park Boys' High School\tail{\score{83\%}}}
+\lineitem[3]{2019}{\lead{Secondary} (WBBSE), The New Horizon High School\tail{\score{83.75\%}}}
+
+%% ----------------------------------------------------------------- References
+%% Positions and emails checked on each person's official page, 23 December 2026.
+\sect{References}
+
+\referee{Supervisor}{Dr Susmita Roy}{https://www.iiserkol.ac.in/web/faculty-details/susmita-roy}{susmita.roy@iiserkol.ac.in}
+  {Associate Professor, IISER Kolkata}{Department of Chemical Sciences; master's thesis supervisor}
+\referee{Supervisor}{Dr Dwaipayan Roy}{https://dwaipayanroy.github.io/}{dwaipayan.roy@iiserkol.ac.in}
+  {Assistant Professor, IISER Kolkata}{Department of Computational and Data Sciences; research supervisor}
+\referee{Co-author}{Dr Kripabandhu Ghosh}{https://www.iiserkol.ac.in/web/faculty-details/kripabandhu-ghosh}{kripaghosh@iiserkol.ac.in}
+  {Associate Professor, IISER Kolkata}{Department of Computational and Data Sciences; course instructor}
+\referee{Collaborator}{Dr Avishek Anand}{https://www.wis.ewi.tudelft.nl/anand}{avishek.anand@tudelft.nl}
+  {Associate Professor, TU Delft, the Netherlands}{Web Information Systems group}
+\referee{Collaborator}{Dr Suchana Datta}{https://suchanadatta.github.io/}{suchana.datta@ucd.ie}
+  {Postdoctoral Research Fellow, University College Dublin}{Insight Centre for Data Analytics}

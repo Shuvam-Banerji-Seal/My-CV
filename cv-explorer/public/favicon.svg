@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#0a0a20"/>
-  <text x="50" y="68" font-size="60" text-anchor="middle" fill="#44aaff">📖</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A C60 seen down a five-fold axis: a pentagon ringed by hexagons. -->
+  <rect width="64" height="64" rx="14" fill="#e4ebf1"/>
+  <g fill="none" stroke="#1c2026" stroke-width="3" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="24"/>
+    <polygon points="32,20 43.4,28.3 39.1,41.7 24.9,41.7 20.6,28.3"/>
+    <path d="M32 20V8M43.4 28.3l11.4-3.7M39.1 41.7l7 9.7M24.9 41.7l-7 9.7M20.6 28.3L9.2 24.6"/>
+  </g>
+  <polygon points="32,20 43.4,28.3 39.1,41.7 24.9,41.7 20.6,28.3" fill="#2f62d6"/>
 </svg>
