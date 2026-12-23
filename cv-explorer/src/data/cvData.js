@@ -830,10 +830,10 @@ export const milestones = [
     sortKey: 2026.95,
     when: 'Dec 2026',
     kind: 'publication',
-    title: 'Overview of SYCOLEX at FIRE 2026',
-    org: 'FIRE 2026 · K. Ghosh, L. Ermakova, S. Banerji Seal, S. Adhikary, J. Kamps',
+    title: 'Overview of the SYCOLEX Track at FIRE 2026',
+    org: 'S. Banerji Seal*, S. Adhikary*, L. Ermakova, J. Kamps, K. Ghosh (*equal contribution)',
     summary:
-      'LLM as a Judge? From Statute Prediction to Sycophancy Detection in Law. Shared-task overview, presented December 2026.',
+      'Explainable AI in Legal Reasoning. Shared-task overview, presented December 2026.',
     tags: ['FIRE 2026', 'Legal AI', 'Sycophancy'],
     links: [{ label: 'Results', url: 'https://sycolex.com/pages/results.html' }]
   },

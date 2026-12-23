@@ -7,7 +7,7 @@
 %% \more{...} adds detail in the full CV only.
 %%
 %% Editorial rules:
-%%   - Education comes last. The short CVs keep to six projects; courses have their own section.
+%%   - Start-ups come before Honours, and Education comes last. The short CVs keep to six projects; courses have their own section.
 %%   - No prize money: link the winners' page instead. No graduation year in the header.
 %%   - Left out on purpose: the Perlin-noise study and the Aditya-L1 project.
 %%   - Papers under review stay out of the two- and three-page CVs, double-blind submissions
@@ -37,9 +37,9 @@
   {\me, A.~Poddar, A.~Mishra, D.~Roy. Answers agricultural questions and cites its sources. On an open 27B model, 30 annotators rated it close to ChatGPT-4o.%
    \more[3]{ It scored 0.820 against 0.840 over 191 queries, not a significant difference (\textit{p}~=~0.49); 73\% of its citations were judged perfect.}\more{ Released with a dataset of 15,247 curated entries (CC-BY-4.0).}}
 
-\entry{\venue{FIRE 2026}}{Overview of SYCOLEX at FIRE 2026: LLM as a Judge? From Statute Prediction to Sycophancy~Detection~in~Law}
+\entry{\venue{FIRE 2026}}{Overview of the SYCOLEX Track at FIRE 2026: Explainable AI in Legal Reasoning}
   {\links{\link{Site}{https://sycolex.com/}}}
-  {K.~Ghosh, L.~Ermakova, \me, S.~Adhikary, J.~Kamps. Presented December 2026.}
+  {\me*, S.~Adhikary*, L.~Ermakova, J.~Kamps, K.~Ghosh (*equal contribution). Shared-task overview, presented December 2026.}
 
 \entry{\venue{FIRE 2026}}{Cross Once, Verify Everything: Parallel Clause Verification for Crosslingual Deep Search}{}
   {\me, with A.~Anand and M.~Rathee. MAST shared task, presented December 2026.}
@@ -81,7 +81,16 @@
 \entry[3]{2024}{Retrieval for tip-of-the-tongue queries}{}
   {With Dr Dwaipayan Roy. Layered BM25 in Lucene that narrows the search domain as it goes, with LLM query expansion; on par with a modified DPR.}
 
+%% ------------------------------------------------------------------- Start-ups
+\breakin{9}
+\sect{Start-ups}
+
+\lineitem{2025--}{\lead{Co-founder and CTO, UnderWater AI}: underwater image enhancement for marine research\tail{\links{\link{Site}{https://underwater-ai.github.io/}}}}
+\lineitem{2025--}{\lead{Co-founder and lead developer, iFiNN}: trading alerts for stocks, crypto and mutual funds\tail{\links{\link{Site}{https://synapse-iiserk.github.io/}}}}
+\lineitem{}{Both funded by MeitY Startup Hub (GENESIS) and incubated at the RISE Foundation, IISER Kolkata\more{; DPIIT registration in progress, first releases planned for 2027}}
+
 %% --------------------------------------------------------------------- Honours
+\breakin{3}
 \sect{Honours}
 
 \lineitem{2026}{\lead{First prize, UIDAI Data Hackathon}, out of 5,000+ teams nationwide%
@@ -102,6 +111,7 @@
 \lineitem[3]{2019}{\lead{Best Young Scientist Speaker}, nanotechnology, World Science Conference, Jadavpur University}
 
 %% ---------------------------------------------------------- Software and data
+\breakin{2}
 \sect{Software and data}
 
 \entry{2025--}{Molecule3D: LAMMPS in the browser}
@@ -157,6 +167,7 @@
   {LAMMPS solvation runs with AIREBO, and a surrogate model to predict unsampled conditions.}
 
 %% ---------------------------------------------------------- Courses developed
+\breakin{9}
 \sect{Courses developed}
 
 \lineitem{2026}{\lead{Introduction to Molecular Simulation}: from statistical mechanics to a running simulation\tail{\links{\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/introduction-to-molecular-simulation}}}}
@@ -168,17 +179,10 @@
 \lineitem{2025}{\lead{C Programming for Beginners}: 20 modules, up to networking and machine learning\tail{\links{\link{Site}{https://shuvam-banerji-seal.github.io/C-Programming-for-Beginners/}\nextlink\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners}}}}
 \lineitem{2025}{\lead{Python Course for Beginners}: from first steps to databases and local language models\tail{\links{\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners}}}}
 
-%% ------------------------------------------------------------------- Start-ups
-\sect{Start-ups}
-
-\lineitem{2025--}{\lead{Co-founder and CTO, UnderWater AI}: underwater image enhancement for marine research\tail{\links{\link{Site}{https://underwater-ai.github.io/}}}}
-\lineitem{2025--}{\lead{Co-founder and lead developer, iFiNN}: trading alerts for stocks, crypto and mutual funds\tail{\links{\link{Site}{https://synapse-iiserk.github.io/}}}}
-\lineitem{}{Both funded by MeitY Startup Hub (GENESIS) and incubated at the RISE Foundation, IISER Kolkata\more{; DPIIT registration in progress, first releases planned for 2027}}
-
 %% ------------------------------------------------- Teaching, talks and service
 \sect{Teaching, talks and service}
 
-\lineitem{2026}{\lead{Co-organiser, SYCOLEX shared task, FIRE 2026}: 17 teams\more[3]{ in statute prediction, 8 in sycophancy detection}; gave the overview talk\more[3]{; organised with Universit\'e de Bretagne Occidentale and the University of Amsterdam}\tail{\links{\link{Results}{https://sycolex.com/pages/results.html}}}}
+\lineitem{2026}{\lead{Co-organiser, SYCOLEX shared task, FIRE 2026}: 17 teams\more[3]{ in statute prediction, 8 in sycophancy detection}; gave the overview talk\more[3]{; organised with colleagues in Brest and Amsterdam}\tail{\links{\link{Results}{https://sycolex.com/pages/results.html}}}}
 \lineitem{Current}{\lead{Peer reviewer}: AAAI, ICWSM and The Web Conference}
 \lineitem{2026--}{\lead{Teaching assistant}: Molecular Simulation\more[3]{ (CH4114)}, Python Programming\more[3]{ (CS3102)}; next, \more[3]{Dr Dwaipayan Roy's course on }Information Retrieval (NPTEL)}
 \lineitem{Oct 2026}{\lead{Poster}, International Conference on Molecular Simulation (ICMS 2026), IISc Bangalore}
@@ -224,6 +228,7 @@
 \lineitem[9]{2023--2024}{\lead{Spherical harmonics visualiser}: atomic orbitals in 3D, in the browser\tail{\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/simple-spherical-harmonics-visualizer}}}}
 
 %% --------------------------------------------------------------------- Skills
+\breakin{9}
 \sect{Skills}
 
 \lineitem{Simulation}{LAMMPS, GROMACS, Gaussian, Quantum ESPRESSO, ORCA, VASP; DFT, MD, Monte Carlo\more[3]{; force fields (AIREBO, ReaxFF, EAM); RDF, MSD and free energies; VMD, OVITO, ASE, MDAnalysis}}

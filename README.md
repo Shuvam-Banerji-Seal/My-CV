@@ -38,7 +38,7 @@ built from `cv-content.tex`, so check its facts before sending it.
 - **Publications:**
   - ECIR 2026 – *AgriIR: A Scalable Framework for Domain-Specific Knowledge Retrieval*
     ([DOI](https://doi.org/10.1007/978-3-032-21324-2_37), [arXiv:2604.16353](https://arxiv.org/abs/2604.16353))
-  - FIRE 2026 (presented) – *Overview of SYCOLEX at FIRE 2026*
+  - FIRE 2026 (presented) – *Overview of the SYCOLEX Track at FIRE 2026*
   - FIRE 2026 (presented) – *Cross Once, Verify Everything*, with Avishek Anand and Mandeep Rathee
   - FIRE 2025 – *Hierarchical Opinion Classification using Large Language Models*
   - TREC 2024 – *IISERK@ToT 2024*
