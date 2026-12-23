@@ -1,0 +1,110 @@
+%% cv.sty: the look of all three CVs. Content lives in cv-content.tex.
+%% Build with LuaLaTeX (or XeLaTeX); fonts are bundled in fonts/.
+%%
+%% Same type and colours as shuvam-banerji-seal.github.io:
+%%   Newsreader for the name and headings, Hanken Grotesk for everything else.
+%%
+%% Set \cvlevel before loading: 2 = two-page, 3 = three-page, 9 = full.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cv}[2026/12/23 Shuvam Banerji Seal, curriculum vitae]
+\providecommand\cvlevel{9}
+
+\RequirePackage[a4paper,left=16.5mm,right=16.5mm,top=13mm,bottom=15.5mm,footskip=7.5mm]{geometry}
+\RequirePackage{fontspec,xcolor,graphicx,fancyhdr,microtype}
+
+%% ---- Colours (the website's tokens) ----
+\definecolor{ink}{HTML}{0F1B18}
+\definecolor{soft}{HTML}{34443F}      % running text
+\definecolor{graphite}{HTML}{4D5F58}  % dates, venues, footer
+\definecolor{rule}{HTML}{C9D4CB}
+\definecolor{accent}{HTML}{00776F}
+\definecolor{tint}{HTML}{EDF3EE}      % header band
+
+%% ---- Type ----
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{HankenGrotesk}[Path=fonts/,Extension=.ttf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\mediumface{HankenGrotesk-Medium}[Path=fonts/,Extension=.ttf]
+\newfontfamily\serifface{Newsreader16pt}[Path=fonts/,Extension=.ttf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-SemiBold]
+\newfontfamily\displayface{Newsreader72pt-Medium}[Path=fonts/,Extension=.ttf]
+\newcommand\textsize{\fontsize{9.6}{12.4}\selectfont}
+\newcommand\smallsize{\fontsize{8.7}{12.4}\selectfont}
+
+\RequirePackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdfauthor={Shuvam Banerji Seal},pdflang=en-GB,bookmarksopen=true,pdfstartview=FitH}
+
+%% ---- Page ----
+\setlength\parindent{0pt}\setlength\parskip{0pt}\frenchspacing
+\setlength\topskip{0pt}\raggedbottom
+\hyphenpenalty=2000 \tolerance=2000 \emergencystretch=1em
+\pagestyle{fancy}\fancyhf{}\renewcommand\headrulewidth{0pt}
+\fancyfoot[L]{\footerstyle\ifnum\value{page}>1 Shuvam Banerji Seal\fi}
+\fancyfoot[C]{\footerstyle\cvdate}
+\fancyfoot[R]{\footerstyle\thepage\ of \PreviousTotalPages}
+\newcommand\footerstyle{\smallsize\color{graphite}}
+\newcommand\cvdate{December 2026}
+
+%% ---- Grid: a narrow column for dates, a wide one for everything else ----
+\newlength\gutter\setlength\gutter{23.5mm}
+\newlength\gap\setlength\gap{3.5mm}
+\newlength\body\setlength\body{\dimexpr\textwidth-\gutter-\gap\relax}
+\newlength\rowskip\setlength\rowskip{3pt plus 0.8pt minus 0.6pt}
+\newlength\lineskipsmall\setlength\lineskipsmall{1pt plus 0.4pt minus 0.4pt}
+\newlength\sectskip\setlength\sectskip{8.5pt plus 2.5pt minus 1.5pt}
+
+%% A row is one box, so an entry never splits across pages.
+\newcommand\cvrow[3]{% skip after, gutter, content
+  \par\nointerlineskip\noindent\hbox to\textwidth{%
+    \vtop{\hsize\gutter\raggedright\smallsize\mediumface\leavevmode\color{graphite}\strut#2\strut}\hskip\gap
+    \vtop{\hsize\body\raggedright\textsize\leavevmode\color{soft}\strut#3\strut}\hss}%
+  \par\nobreak\vskip#1\relax\penalty0 }
+
+%% ---- What goes in cv-content.tex ----
+%% The optional number is the shortest CV an entry appears in: 2, 3 or 9 (full only).
+\newcommand\iflevel[2]{\ifnum\cvlevel<#1\relax\else#2\fi}
+
+% \entry[level]{date or venue}{title}{links}{text}
+\newcommand\entry[5][2]{\iflevel{#1}{\cvrow{\rowskip}{#2}{%
+  {\color{ink}\textbf{#3}}\if\relax\detokenize{#4}\relax\else\tail{#4}\fi
+  \if\relax\detokenize{#5}\relax\else\\#5\fi}}}
+% \lineitem[level]{date}{text}: one line, for honours and short facts
+\newcommand\lineitem[3][2]{\iflevel{#1}{\cvrow{\lineskipsmall}{#2}{#3}}}
+% \more[level]{text}: extra detail, by default only in the full CV
+\newcommand\more[2][9]{\iflevel{#1}{#2}}
+% \sect[level]{title}
+\newcommand\sect[2][2]{\iflevel{#1}{%
+  \par\penalty-200\vskip\sectskip
+  \pdfbookmark[1]{#2}{\detokenize{#2}}%
+  \nointerlineskip\noindent\hbox to\textwidth{{\serifface\bfseries\fontsize{13.2}{15}\selectfont\color{accent}#2}%
+    \hskip3mm{\color{rule}\leaders\hrule height2.9pt depth-2.4pt\hfill}}%
+  \par\nobreak\vskip3.8pt\nobreak}}
+% \breakin{level}: start a new page here, in that version only
+\newcommand\breakin[1]{\ifnum\cvlevel=#1\relax\pagebreak\fi}
+
+\newcommand\lead[1]{{\color{ink}\textbf{#1}}}
+\newcommand\venue[1]{{\color{ink}#1}}
+\newcommand\me{{\color{ink}\textbf{S.~Banerji Seal}}}
+\newcommand\link[2]{\href{#2}{\color{accent}\mediumface #1}}      % \link{label}{url}
+\newcommand\links[1]{{\smallsize#1}}
+% \tail{...}: flush right on this line, or alone on the next if it does not fit
+\newcommand\tail[1]{\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{#1}}
+\newcommand\nextlink{\hskip.85em}
+\newcommand\score[1]{{\color{ink}\mediumface#1}}
+
+%% ---- Header ----
+\newcommand\cvheader{%
+  \AddToHookNext{shipout/background}{\put(0,-\dimexpr\headerheight+16.5mm\relax){\color{tint}\rule{\paperwidth}{\dimexpr\headerheight+16.5mm\relax}}}%
+  \nointerlineskip\hbox to\textwidth{%
+    \vbox to\headerheight{\hsize\gutter\vss\hbox to\gutter{\includegraphics[width=20.5mm]{assets/logo/sbs-mark.pdf}\hss}\vss}%
+    \hskip\gap
+    \vbox to\headerheight{\hsize100mm\raggedright\vss
+      {\displayface\fontsize{28}{29}\selectfont\color{ink}\hskip-1pt Shuvam Banerji Seal\par}\vskip5pt
+      {\serifface\itshape\fontsize{11.4}{13.8}\selectfont\color{soft}\cvtagline\par}\vskip4pt
+      {\textsize\color{graphite}\cvdegree\par}\vss}%
+    \hss
+    \vbox to\headerheight{\hsize50mm\raggedleft\fontsize{8.5}{10.7}\selectfont\vss\cvcontact\par\vss}}%
+  \par\nointerlineskip\vskip\headergap}
+\newlength\headerheight\setlength\headerheight{26mm}
+\newlength\headergap\setlength\headergap{7mm}
+\endinput

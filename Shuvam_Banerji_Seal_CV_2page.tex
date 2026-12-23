@@ -1,0 +1,13 @@
+%% Shuvam Banerji Seal. Two-page CV: for applications that want a short one.
+%% Build:   make            (or: lualatex Shuvam_Banerji_Seal_CV_2page, twice)
+%% Edit:    cv-content.tex  (every entry of all three CVs) and cv.sty (the design)
+\documentclass{article}
+\newcommand\cvlevel{2}
+\usepackage{cv}
+\hypersetup{pdftitle={Shuvam Banerji Seal, Two-page CV},
+  pdfsubject={Computational chemistry, information retrieval, machine learning},
+  pdfkeywords={computational chemistry, molecular dynamics, LAMMPS, density functional theory, RNA structure
+    prediction, information retrieval, retrieval-augmented generation, large language models, Lean 4}}
+\begin{document}
+\input{cv-content}
+\end{document}
