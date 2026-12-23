@@ -99,9 +99,8 @@ structure itself (isolated pentagons, three bonds per atom).
 
 ## Keeping it in sync with the CV
 
-`src/data/cvData.js` is derived from the LaTeX sources in the repository root
-(`Shuvam_Banerji_Seal_CV_3page.tex` carries the editorial decisions, the full
-CV the detail). When a `.tex` file changes, update `cvData.js` and run
+`src/data/cvData.js` is derived from `cv-content.tex` in the repository root,
+which holds every entry of all three CVs. When it changes, update `cvData.js` and run
 `npm test`. The suite checks the data's shape and a set of specific facts. It
 also checks that nothing private leaks back in: no link to the IISERKonnect
 site or the private legal-RAG repository, and no papers under review.

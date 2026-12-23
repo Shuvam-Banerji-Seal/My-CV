@@ -215,7 +215,7 @@ export const milestones = [
     title: 'StatusCode0 – 1st Rank, MATLAB Track',
     org: 'IIIT Kalyani',
     summary: 'A domestic-waste type data analysis tool for a proposed start-up solution.',
-    links: [{ label: 'Event', url: 'https://statuscode0.devfolio.co/' }]
+    links: [{ label: 'Project', url: 'https://devfolio.co/projects/cycleit-a26a' }]
   },
   {
     id: 'trec-tot',
@@ -284,7 +284,10 @@ export const milestones = [
         url: 'https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents'
       },
       { label: 'GIAN patents', url: 'https://gian.org/abandoned-us-patents/' },
-      { label: 'Event', url: 'https://statuscode-1.devfolio.co/' }
+      {
+        label: 'Project',
+        url: 'https://devfolio.co/projects/offline-document-based-form-filling-and-qnagenai-8ed6'
+      }
     ]
   },
   {
@@ -429,7 +432,7 @@ export const milestones = [
     ],
     tags: ['RAG', 'LangChain', 'Team Fibonacci'],
     links: [
-      { label: 'Launchpad', url: 'https://capitalone.hackerearth.com/' }
+      { label: 'Finalists', url: 'https://capitalone.hackerearth.com/' }
     ]
   },
   {
@@ -538,7 +541,7 @@ export const milestones = [
     sortKey: 2026.05,
     when: 'January – May 2026',
     kind: 'hackathon',
-    title: 'UIDAI Data Hackathon 2026 – 1st Prize (INR 200,000)',
+    title: 'UIDAI Data Hackathon 2026 – 1st Prize',
     org: 'UIDAI, NIC and MeitY',
     summary:
       'Won the national Aadhaar data hackathon among 5,000+ submissions from nearly 15,000 registered teams.',
@@ -547,9 +550,9 @@ export const milestones = [
       'Team drawn from IISER Kolkata and the Institute of Engineering and Management (IEM), Kolkata.',
       'Analysed Aadhaar enrolment and biometric-update patterns across regions, states and demographic groups, with predictive indicators and service-delivery recommendations.'
     ],
-    tags: ['1st Prize', 'INR 200,000', 'UIDAI · NIC · MeitY'],
+    tags: ['1st Prize', 'UIDAI · NIC · MeitY'],
     links: [
-      { label: 'Challenge', url: 'https://event.data.gov.in/challenge/uidai-data-hackathon-2026/' },
+      { label: 'Winners', url: 'https://event.data.gov.in/challenge/uidai-data-hackathon-2026/#tabs-winner_detail' },
       { label: 'PIB', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168' },
       {
         label: 'Akashvani News',
@@ -604,22 +607,6 @@ export const milestones = [
     ]
   },
   {
-    id: 'solar-flare-aditya-l1',
-    sortKey: 2026.2,
-    when: '2026',
-    kind: 'project',
-    title: 'Solar-Flare Forecasting from Aditya-L1',
-    org: 'Bharatiya Antariksh Hackathon 2026',
-    summary:
-      'Solar-flare forecasters built on SoLEXS and HEL1OS X-ray light curves from Aditya-L1.',
-    bullets: [
-      '179 features, GPU-batched on an A100.',
-      'CatBoost, XGBoost and LightGBM forecasters, evaluated by TSS and AUC.'
-    ],
-    tags: ['Aditya-L1', 'CatBoost', 'XGBoost', 'LightGBM'],
-    links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/ISRO-BAH-IISERK' }]
-  },
-  {
     id: 'drone-video-3d',
     sortKey: 2026.25,
     when: '2026',
@@ -662,7 +649,7 @@ export const milestones = [
     bullets: [
       'Saturates all CPU cores with runtime SIMD dispatch.',
       'Sub-pixel tracking and optical-trap analysis (MSD, PSD, stiffness).',
-      'Shipped as a CLI, a Tk GUI and a Python package for Linux and Windows.'
+      'Shipped as a command line, a desktop studio and a Python package for Linux and Windows.'
     ],
     tags: ['C', 'SIMD', 'Python'],
     links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/opngx' }]
@@ -681,32 +668,14 @@ export const milestones = [
     links: [{ label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/rtl8852bd-bt-dkms' }]
   },
   {
-    id: 'perlin-structure-search',
-    sortKey: 2026.4,
-    when: '2026',
-    kind: 'research',
-    title: 'Perlin Noise in Molecular Structure Search',
-    org: 'With V. R. K. Ganapathy',
-    summary:
-      'Tested bond-graph Perlin noise fields as basin-hopping torsion moves against correlation-matched Gaussian kicks.',
-    bullets: [
-      'Across 13 test suites, Perlin never won significantly.',
-      'Both favourable signals failed pre-registered re-tests.'
-    ],
-    tags: ['Basin Hopping', 'Structure Search', 'Pre-registration'],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/perlin-noise-molecular-search' }
-    ]
-  },
-  {
     id: 'sycolex-dataset',
     sortKey: 2026.45,
     when: '2026',
     kind: 'dataset',
     title: 'SycoLex on Hugging Face',
-    org: 'CC-BY-4.0 · FIRE 2026 SYCO PHANCY resource',
+    org: 'CC-BY-4.0',
     summary:
-      'An open benchmark for sycophancy in legal case reasoning across three jurisdictions, and the evaluation resource for the FIRE 2026 SYCO PHANCY shared task.',
+      'An open benchmark for sycophancy in legal case reasoning across three jurisdictions.',
     bullets: [
       '1,954 legal cases: US Supreme Court (300), Indian Supreme Court (1,500), Indian Consumer Courts (154).',
       'Six sycophancy-inducing prompt variants, five LLM response sets, and LLM-as-a-Judge and human expert annotations.',
@@ -718,21 +687,20 @@ export const milestones = [
   {
     id: 'molecule3d',
     sortKey: 2026.5,
-    when: '2026 – Present',
+    when: '2025 – Present',
     kind: 'project',
     title: 'Molecule3D / LAMMPS Web GUI',
-    org: 'Browser-native LAMMPS workbench · open-source (MIT) · minimum viable product',
+    org: 'LAMMPS in the browser · free for education and non-commercial research',
     summary:
-      'A LAMMPS workbench that runs entirely client-side in the browser, built to lower the entry barrier to molecular dynamics. All state stays local; nothing is uploaded.',
+      'Runs LAMMPS scripts in the browser on WebGPU or CPU threads, with nothing to install and nothing uploaded.',
     bullets: [
-      'Script Builder: a drag-and-drop flowchart over a 186-command library, checked against docs.lammps.org by an automated coverage test.',
-      'Round-trips existing in.* scripts into an editable flowchart and exports SVG/PNG pipeline diagrams.',
-      'Compiler Helper: 27 CMake build options turned into ready-to-run LAMMPS build scripts.',
-      'Structure Viewer: LAMMPS data, XYZ, PDB and CIF plus dump trajectories, with playback, MP4/WebM recording and distance, angle and dihedral measurement.',
-      'Analysis: PBC-aware RDF g(r), MSD, density profiles and speed histograms with CSV export.',
-      'Stack: TypeScript, React, Three.js / React Three Fiber, WebGL, Vite, Vitest (143 passing tests), GitHub Actions CI/CD.'
+      'Checked against native LAMMPS on 2,700+ cases; covers 714 of its 868 example scripts.',
+      'Script Builder: build an input script as a flowchart from 230 commands, or import an existing in.* file.',
+      'Compiler Helper: LAMMPS build options turned into a ready-to-run build script.',
+      'Structure Viewer: LAMMPS data and dump, XYZ, PDB and CIF, with playback, measurements, RDF and MSD analysis.',
+      'Stack: TypeScript, React, Three.js, WebGL and WebGPU.'
     ],
-    tags: ['LAMMPS', 'Three.js', 'TypeScript', 'WebGL'],
+    tags: ['LAMMPS', 'WebGPU', 'TypeScript', 'Three.js'],
     links: [
       { label: 'Live', url: 'https://shuvam-banerji-seal.github.io/lammps-web-gui/' },
       { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/lammps-web-gui' }
@@ -777,7 +745,7 @@ export const milestones = [
       'Two open resources: a density functional theory knowledge base, and a beginner-to-running-simulation molecular dynamics course.',
     bullets: [
       'DFT Notes: from the many-body Schrödinger problem through Hartree–Fock, the Hohenberg–Kohn theorems, the Kohn–Sham equations and exchange-correlation functionals, each with runnable Python and generated plots, plus a Mermaid-driven knowledge graph of the chapter dependencies.',
-      'Introduction to Molecular Simulation (the most-starred public repository; Marp slide deck, concept notes and runnable examples): statistical mechanics and force fields through integrators, thermostats and barostats versus Monte Carlo, NVE/NVT/NPT ensembles, and observables (RDF, MSD, VACF, free energy).',
+      'Introduction to Molecular Simulation (Marp slide deck, concept notes and runnable examples): statistical mechanics and force fields through integrators, thermostats and barostats versus Monte Carlo, NVE/NVT/NPT ensembles, and observables (RDF, MSD, VACF, free energy).',
       'Its reproducible LAMMPS simulations double as the demo trajectories for Molecule3D.'
     ],
     tags: ['DFT', 'Molecular Dynamics', 'LAMMPS'],
@@ -827,14 +795,78 @@ export const milestones = [
     ]
   },
   {
+    id: 'tareekh-dataset',
+    sortKey: 2026.93,
+    when: '2026',
+    kind: 'dataset',
+    title: 'TAREEKH: Three Decades of Indian News',
+    org: 'With S. Datta, G. Singh, Y. Sajjan and D. Roy',
+    summary:
+      '635,965 news stories from 83 Indian outlets, each with the evidence for its publication date.',
+    bullets: ['Benchmarks for document dating, wire attribution and retrieval over time.'],
+    tags: ['News', 'Temporal Retrieval', 'Benchmark'],
+    links: [
+      { label: 'Dataset', url: 'https://huggingface.co/datasets/ShuvBan/tareekh' },
+      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/tareekh' }
+    ]
+  },
+  {
+    id: 'concept-atlas',
+    sortKey: 2026.94,
+    when: '2026',
+    kind: 'dataset',
+    title: 'Concept Atlas of British Moral Philosophy',
+    org: 'With S. Datta, D. Roy and R. Boeker · CC-BY-4.0',
+    summary:
+      'A searchable map of 5,343 concepts from 197 sources printed between 1650 and 1823, each tied to a quotation.',
+    tags: ['OCR', 'Knowledge Graph', 'Digital Humanities'],
+    links: [
+      { label: 'Dataset', url: 'https://huggingface.co/datasets/ShuvBan/bmoral-corpus' },
+      { label: 'GitHub', url: 'https://github.com/suchanadatta/Concept-Atlas' }
+    ]
+  },
+  {
+    id: 'fire26-overview',
+    sortKey: 2026.95,
+    when: 'Dec 2026',
+    kind: 'publication',
+    title: 'Overview of SYCOLEX at FIRE 2026',
+    org: 'FIRE 2026 · K. Ghosh, L. Ermakova, S. Banerji Seal, S. Adhikary, J. Kamps',
+    summary:
+      'LLM as a Judge? From Statute Prediction to Sycophancy Detection in Law. Shared-task overview, presented December 2026.',
+    tags: ['FIRE 2026', 'Legal AI', 'Sycophancy'],
+    links: [{ label: 'Results', url: 'https://sycolex.com/pages/results.html' }]
+  },
+  {
+    id: 'fire26-mast',
+    sortKey: 2026.96,
+    when: 'Dec 2026',
+    kind: 'publication',
+    title: 'Cross Once, Verify Everything',
+    org: 'FIRE 2026 · with A. Anand and M. Rathee',
+    summary:
+      'Parallel Clause Verification for Crosslingual Deep Search. MAST shared task, presented December 2026.',
+    tags: ['FIRE 2026', 'Agentic Search', 'Multilingual']
+  },
+  {
+    id: 'icms-poster',
+    sortKey: 2026.8,
+    when: 'Oct 2026',
+    kind: 'talk',
+    title: 'Poster at ICMS 2026',
+    org: 'International Conference on Molecular Simulation, IISc Bangalore',
+    summary: 'Presented a poster at the International Conference on Molecular Simulation.',
+    tags: ['Molecular Simulation']
+  },
+  {
     id: 'fire-2026-track',
     sortKey: 2026.65,
     when: '2026',
     kind: 'leadership',
-    title: 'Track Co-organiser, FIRE 2026 SYCO PHANCY Shared Task',
+    title: 'Co-organiser, SYCOLEX Shared Task at FIRE 2026',
     org: 'IISER Kolkata · Université de Bretagne Occidentale · University of Amsterdam',
     summary:
-      'Co-organising the shared-task track "Explainable AI in Legal Reasoning: From Statute Prediction to Sycophancy Detection", evaluating LLM interpretability and sycophancy detection in legal AI.',
+      'Co-organised the shared task on explainable statute prediction and sycophancy detection in law, with 17 teams, and gave the overview talk in December 2026.',
     tags: ['FIRE 2026', 'Legal AI', 'Evaluation'],
     links: [{ label: 'Track site', url: 'https://sycolex.com/' }]
   },
