@@ -7,9 +7,10 @@
 %% \more{...} adds detail in the full CV only.
 %%
 %% Editorial rules:
-%%   - Start-ups come before Honours. Education comes last, followed only by References. The short CVs keep to six
-%%     projects. Courses developed lists only these five: thermodynamics, molecular simulation,
-%%     DFT, C and Python.
+%%   - Start-ups, then Software and data (starting on page one), then Honours. Education comes
+%%     last, followed only by References.
+%%   - The short CVs keep to six projects. Courses developed lists only these five:
+%%     thermodynamics, molecular simulation, DFT, C and Python.
 %%   - No prize money: link the winners' page instead. No graduation year in the header.
 %%   - Left out on purpose: the Perlin-noise study, the Aditya-L1 project and the CH5103 review.
 %%   - Papers under review stay out of the two- and three-page CVs, double-blind submissions
@@ -37,7 +38,7 @@
 \entry{\venue{ECIR 2026}}{AgriIR: A Scalable Framework for Domain-Specific Knowledge Retrieval}
   {\links{\link{DOI}{https://doi.org/10.1007/978-3-032-21324-2_37}\nextlink\link{arXiv}{https://arxiv.org/abs/2604.16353}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/AgriIR}\nextlink\link{Data}{https://huggingface.co/datasets/ShuvBan/AgriIR_dataset}}}
   {\me, A.~Poddar, A.~Mishra, D.~Roy. Answers agricultural questions and cites its sources. On an open 27B model, 30 annotators rated it close to ChatGPT-4o.%
-   \more[3]{ It scored 0.820 against 0.840 over 191 queries, not a significant difference (\textit{p}~=~0.49); 73\% of its citations were judged perfect.}\more{ Released with a dataset of 15,247 curated entries (CC-BY-4.0).}}
+   \more[3]{ It scored 0.820 against 0.840 over 191 queries, not a significant difference (\textit{p}~=~0.49); 73\% of its citations were judged perfect.}}
 
 \entry{\venue{FIRE 2026}}{Overview of the SYCOLEX Track at FIRE 2026: Explainable AI in Legal Reasoning}
   {\links{\link{Site}{https://sycolex.com/}}}
@@ -48,7 +49,7 @@
 
 \entry{\venue{FIRE 2025}}{Hierarchical Opinion Classification using Large Language Models}
   {\links{\link{Paper}{https://ceur-ws.org/Vol-4173/T10-3.pdf}}}
-  {\me, A.~Mishra, U.~Ghosh. Tunes only the last block and a small head of Gemma-1B.\more[3]{ A three-level opinion hierarchy recast as eight classes, with a loss weighted for their imbalance.}\more{ Compared against instruction tuning.}}
+  {\me, A.~Mishra, U.~Ghosh. Tunes only the last block and a small head of Gemma-1B.\more[3]{ A three-level opinion hierarchy recast as eight classes, with a loss weighted for their imbalance.}}
 
 \entry{\venue{TREC 2024}}{IISERK@ToT\_2024: Query Reformulation and Layered Retrieval for Tip-of-Tongue Items}
   {\links{\link{Paper}{https://trec.nist.gov/pubs/trec33/papers/IISER-K.tot.pdf}}}
@@ -70,7 +71,7 @@
 
 \entry{2025}{Hybrid RAG with verifiable citations}{}
   {With \link{Dr Dwaipayan Roy}{https://dwaipayanroy.github.io/}. BM25 and dense retrieval over institute documents, with inline citations.%
-   \more[3]{ Qwen3-4B embeddings in FAISS, fused with BM25 by reciprocal rank\more{; queries refined with hypothetical answers, in a Streamlit app}.}}
+   \more[3]{ Qwen3-4B embeddings in FAISS, fused with BM25 by reciprocal rank.}}
 
 \entry{May--Jul 2025}{Research intern, HistoXai (Astroloop Technologies), Bangalore}{}
   {Compared 30+ open-source tools that check the quality of histopathology slides\more[3]{, among them HistoQC, PathProfiler, GrandQC, HistoROI and FASTPathology}.}
@@ -83,31 +84,9 @@
 
 \lineitem{2025--}{\lead{Co-founder and CTO, UnderWater AI}: underwater image enhancement for marine research\tail{\links{\link{Site}{https://underwater-ai.github.io/}}}}
 \lineitem{2025--}{\lead{Co-founder and lead developer, iFiNN}: trading alerts for stocks, crypto and mutual funds\tail{\links{\link{Site}{https://synapse-iiserk.github.io/}}}}
-\lineitem{}{Both funded by MeitY Startup Hub (GENESIS) and incubated at the RISE Foundation, IISER Kolkata\more{; DPIIT registration in progress, first releases planned for 2027}}
-
-%% --------------------------------------------------------------------- Honours
-\breakin{3}\breakin{9}
-\sect{Honours}
-
-\lineitem{2026}{\lead{First prize, UIDAI Data Hackathon}, out of 5,000+ teams nationwide%
-  \tail{\links{\link{Winners}{https://event.data.gov.in/challenge/uidai-data-hackathon-2026/\#tabs-winner_detail}\nextlink\link{Press}{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168}\more{\nextlink\link{Tribune}{https://www.tribuneindia.com/news/business/uidai-data-hackathon-2026-highlights-student-led-digital-identity-innovations/}}}}%
-  \more[3]{\\With A.~Poddar (lead) and A.~Mishra, on patterns in Aadhaar enrolment and biometric updates}}
-\lineitem{2025}{\lead{First, ChemEnigma}, 72-hour chemistry contest, IISc Bangalore}
-\lineitem{2025}{\lead{Top 14 of 5,073 teams, Capital One Launchpad}: a farming adviser in 20+ Indian languages%
-  \tail{\links{\link{Finalists}{https://capitalone.hackerearth.com/}}}\more[3]{\\Team Fibonacci; answers cite their sources, drawn from 15,000+ documents}}
-\lineitem[3]{2025}{\lead{Second runner-up, All Bengal Chemistry Quiz}, Presidency University}
-\lineitem{2024}{\lead{First in the GIAN track, StatusCode1}, IIIT Kalyani: plain-language patent search%
-  \tail{\links{\link{Project}{https://devfolio.co/projects/offline-document-based-form-filling-and-qnagenai-8ed6}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents}}}}
-\lineitem[3]{2024}{\lead{Zonal topper, Mimansa}, mathematics, IISER Pune}
-\lineitem{2023}{\lead{First in the MATLAB track, StatusCode0}, IIIT Kalyani: household-waste data analysis%
-  \tail{\links{\link{Project}{https://devfolio.co/projects/cycleit-a26a}}}}
-\lineitem{2023}{\lead{Reliance Foundation Undergraduate Scholar}, top 5,000 nationally}
-\lineitem[3]{2023}{\lead{Zonal runner-up, National Anveshika Experimental Skill Test}, IIT Kanpur\more{, with optics experiments built from household items}\tail{\links{\link{Experiments}{https://github.com/Shuvam-Banerji-Seal/NAEST_Sample_Experiments}}}}
-\lineitem{2022}{\lead{Entrance examinations}: top 0.1\% in JEE Main and Advanced, 0.06\% in IAT, 0.05\% in WBJEE}
-\lineitem[3]{2019}{\lead{Best Young Scientist Speaker}, nanotechnology, World Science Conference, Jadavpur University}
+\lineitem{}{Both funded by MeitY Startup Hub (GENESIS) and incubated at the RISE Foundation, IISER Kolkata}
 
 %% ---------------------------------------------------------- Software and data
-\breakin{2}
 \sect{Software and data}
 
 \entry{2025--}{Molecule3D: LAMMPS in the browser}
@@ -162,8 +141,28 @@
   {\links{\link{Code}{https://github.com/Shuvam-Banerji-Seal/Solvent-Structure-around-NanoParticles}}}
   {LAMMPS solvation runs with AIREBO, and a surrogate model to predict unsampled conditions.}
 
+%% --------------------------------------------------------------------- Honours
+\breakin{2}
+\sect{Honours}
+
+\lineitem{2026}{\lead{First prize, UIDAI Data Hackathon}, out of 5,000+ teams nationwide%
+  \tail{\links{\link{Winners}{https://event.data.gov.in/challenge/uidai-data-hackathon-2026/\#tabs-winner_detail}\nextlink\link{Press}{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259168}\more{\nextlink\link{Tribune}{https://www.tribuneindia.com/news/business/uidai-data-hackathon-2026-highlights-student-led-digital-identity-innovations/}}}}%
+  \more[3]{\\With A.~Poddar (lead) and A.~Mishra, on patterns in Aadhaar enrolment and biometric updates}}
+\lineitem{2025}{\lead{First, ChemEnigma}, 72-hour chemistry contest, IISc Bangalore}
+\lineitem{2025}{\lead{Top 14 of 5,073 teams, Capital One Launchpad}: a farming adviser in 20+ Indian languages%
+  \tail{\links{\link{Finalists}{https://capitalone.hackerearth.com/}}}\more[3]{\\Team Fibonacci; answers cite their sources, drawn from 15,000+ documents}}
+\lineitem[3]{2025}{\lead{Second runner-up, All Bengal Chemistry Quiz}, Presidency University}
+\lineitem{2024}{\lead{First in the GIAN track, StatusCode1}, IIIT Kalyani: plain-language patent search%
+  \tail{\links{\link{Project}{https://devfolio.co/projects/offline-document-based-form-filling-and-qnagenai-8ed6}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/LLM-based-Searcher-for-GIAN-s-Abandoned-US-Patents}}}}
+\lineitem[3]{2024}{\lead{Zonal topper, Mimansa}, mathematics, IISER Pune}
+\lineitem{2023}{\lead{First in the MATLAB track, StatusCode0}, IIIT Kalyani: household-waste data analysis%
+  \tail{\links{\link{Project}{https://devfolio.co/projects/cycleit-a26a}}}}
+\lineitem{2023}{\lead{Reliance Foundation Undergraduate Scholar}, top 5,000 nationally}
+\lineitem[3]{2023}{\lead{Zonal runner-up, National Anveshika Experimental Skill Test}, IIT Kanpur\more{, with optics experiments built from household items}\tail{\links{\link{Experiments}{https://github.com/Shuvam-Banerji-Seal/NAEST_Sample_Experiments}}}}
+\lineitem{2022}{\lead{Entrance examinations}: top 0.1\% in JEE Main and Advanced, 0.06\% in IAT, 0.05\% in WBJEE}
+\lineitem[3]{2019}{\lead{Best Young Scientist Speaker}, nanotechnology, World Science Conference, Jadavpur University}
+
 %% ---------------------------------------------------------- Courses developed
-\breakin{9}
 \sect{Courses developed}
 
 \lineitem{2026}{\lead{Thermodynamics Notes}: 20 interactive lectures after Buchdahl, with worked problems\tail{\links{\link{Site}{https://shuvam-banerji-seal.github.io/buchdahl-thermodynamics-notes/}\nextlink\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/buchdahl-thermodynamics-notes}}}}
@@ -173,6 +172,7 @@
 \lineitem{2025}{\lead{Python Course for Beginners}: from first steps to databases and local language models\tail{\links{\link{GitHub}{https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners}}}}
 
 %% ------------------------------------------------- Teaching, talks and service
+\breakin{9}
 \sect{Teaching, talks and service}
 
 \lineitem{2026}{\lead{Co-organiser, SYCOLEX shared task, FIRE 2026}: 17 teams\more[3]{ in statute prediction, 8 in sycophancy detection}; gave the overview talk\more[3]{; organised with colleagues in Brest and Amsterdam}\tail{\links{\link{Results}{https://sycolex.com/pages/results.html}}}}
@@ -186,7 +186,6 @@
 \lineitem[3]{Jul 2025}{\lead{Judge}, La Martiniere for Boys science fest, Kolkata: computer science events}
 
 %% ------------------------------------------------------------------ Leadership
-\breakin{3}
 \sect{Leadership}
 
 \lineitem{2025--}{\lead{President, Slashdot}, IISER Kolkata's programming and design club; elected with 99\% approval\more[3]{; runs its workshops, hackathons and local-LLM sessions}\tail{\links{\link{Site}{https://slashdot-iiserk.github.io/}}}}
