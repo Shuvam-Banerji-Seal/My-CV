@@ -70,6 +70,9 @@
   \if\relax\detokenize{#5}\relax\else\\#5\fi}}}
 % \lineitem[level]{date}{text}: one line, for honours and short facts
 \newcommand\lineitem[3][2]{\iflevel{#1}{\cvrow{\lineskipsmall}{#2}{#3}}}
+% \referee{relation}{name}{their page}{email}{position, institution}{second line, three-page and full only}
+\newcommand\referee[6]{\cvrow{\lineskipsmall}{#1}{%
+  \href{#3}{\lead{#2}}, #5\tail{\links{\link{#4}{mailto:#4}}}\more[3]{\\#6}}}
 % \more[level]{text}: extra detail, by default only in the full CV
 \newcommand\more[2][9]{\iflevel{#1}{#2}}
 % \sect[level]{title}

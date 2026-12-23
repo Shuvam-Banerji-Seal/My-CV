@@ -7,11 +7,11 @@
 %% \more{...} adds detail in the full CV only.
 %%
 %% Editorial rules:
-%%   - Start-ups come before Honours, and Education comes last. The short CVs keep to six
+%%   - Start-ups come before Honours. Education comes last, followed only by References. The short CVs keep to six
 %%     projects. Courses developed lists only these five: thermodynamics, molecular simulation,
 %%     DFT, C and Python.
 %%   - No prize money: link the winners' page instead. No graduation year in the header.
-%%   - Left out on purpose: the Perlin-noise study and the Aditya-L1 project.
+%%   - Left out on purpose: the Perlin-noise study, the Aditya-L1 project and the CH5103 review.
 %%   - Papers under review stay out of the two- and three-page CVs, double-blind submissions
 %%     are never named, and IISERKonnect is never linked.
 
@@ -23,7 +23,7 @@
   \link{github.com/Shuvam-Banerji-Seal}{https://github.com/Shuvam-Banerji-Seal}\\
   \link{huggingface.co/ShuvBan}{https://huggingface.co/ShuvBan}\\
   \link{linkedin.com/in/mastersbs}{https://www.linkedin.com/in/mastersbs}\\
-  \link{orcid.org/0009-0000-0714-569X}{https://orcid.org/0009-0000-0714-569X}\\
+  \link{0009-0000-0714-569X}{https://orcid.org/0009-0000-0714-569X}\\
   \link{Google Scholar}{https://scholar.google.com/citations?user=xaT70ZsAAAAJ}}
 
 \cvheader
@@ -65,11 +65,6 @@
   {Formal proofs about maps of DNA, RNA and protein in which neighbours are one mutation apart.%
    \more[3]{ Built on Gray codes and Karnaugh maps; tests whether their symmetries predict codon degeneracy, mutation neighbourhoods and amino-acid classes.}}
 
-\entry{2026}{Checking a published review of uncommon electronic configurations}
-  {\links{\link{Site}{https://shuvam-banerji-seal.github.io/CH5103_Term_Paper/}\nextlink\link{Code}{https://github.com/Shuvam-Banerji-Seal/CH5103_Term_Paper}}}
-  {Re-derived the theory with PySCF, SymPy and Lean 4; found a sign error and a citation error.%
-   \more[3]{ The review is Gryn'ova, Coote and Corminboeuf, \textit{WIREs Comput.\ Mol.\ Sci.}\ 2015.}\more{ Its radical pH switch reproduced with CAM-B3LYP but not with B3LYP. Comes with 18 sections of derivations, a 134-frame deck and a narrated video of nearly three hours.}}
-
 \entry[9]{2024--}{DFT study of [VO(SALIEP)(DTP)] as a water-reduction catalyst}{}
   {With \link{Dr Soumyajit Roy}{https://soumyajit-roy.com/}. B3LYP in Gaussian: frontier orbitals, transition states and the reaction pathway. Manuscript in preparation.}
 
@@ -84,7 +79,6 @@
   {With Dr Dwaipayan Roy. Layered BM25 in Lucene that narrows the search domain as it goes, with LLM query expansion; on par with a modified DPR.}
 
 %% ------------------------------------------------------------------- Start-ups
-\breakin{9}
 \sect{Start-ups}
 
 \lineitem{2025--}{\lead{Co-founder and CTO, UnderWater AI}: underwater image enhancement for marine research\tail{\links{\link{Site}{https://underwater-ai.github.io/}}}}
@@ -92,7 +86,7 @@
 \lineitem{}{Both funded by MeitY Startup Hub (GENESIS) and incubated at the RISE Foundation, IISER Kolkata\more{; DPIIT registration in progress, first releases planned for 2027}}
 
 %% --------------------------------------------------------------------- Honours
-\breakin{3}
+\breakin{3}\breakin{9}
 \sect{Honours}
 
 \lineitem{2026}{\lead{First prize, UIDAI Data Hackathon}, out of 5,000+ teams nationwide%
@@ -252,3 +246,18 @@
 \lineitem{2021--2022}{\lead{B.Sc.\ Honours in Physics}, University of Calcutta, first year only\tail{\score{CGPA 8.308/10}}}
 \lineitem[3]{2019--2021}{\lead{Higher Secondary} (WBCHSE), Jodhpur Park Boys' High School\tail{\score{83\%}}}
 \lineitem[3]{2019}{\lead{Secondary} (WBBSE), The New Horizon High School\tail{\score{83.75\%}}}
+
+%% ----------------------------------------------------------------- References
+%% Positions and emails checked on each person's official page, 23 December 2026.
+\sect{References}
+
+\referee{Supervisor}{Dr Susmita Roy}{https://www.iiserkol.ac.in/web/faculty-details/susmita-roy}{susmita.roy@iiserkol.ac.in}
+  {Associate Professor, IISER Kolkata}{Chemical Sciences. Master's thesis supervisor.}
+\referee{Supervisor}{Dr Dwaipayan Roy}{https://dwaipayanroy.github.io/}{dwaipayan.roy@iiserkol.ac.in}
+  {Assistant Professor, IISER Kolkata}{Computational and Data Sciences. Research supervisor; co-author, ECIR 2026 and TREC 2024.}
+\referee{Co-author}{Dr Kripabandhu Ghosh}{https://www.iiserkol.ac.in/web/faculty-details/kripabandhu-ghosh}{kripaghosh@iiserkol.ac.in}
+  {Associate Professor, IISER Kolkata}{Computational and Data Sciences. Course instructor; co-author and co-organiser, SYCOLEX.}
+\referee{Collaborator}{Dr Avishek Anand}{https://www.wis.ewi.tudelft.nl/anand}{avishek.anand@tudelft.nl}
+  {Associate Professor, TU Delft, the Netherlands}{Web Information Systems. Co-author, multilingual agentic search at FIRE 2026.}
+\referee{Collaborator}{Dr Suchana Datta}{https://suchanadatta.github.io/}{suchana.datta@ucd.ie}
+  {Postdoctoral Research Fellow, University College Dublin}{Insight Centre for Data Analytics. Co-author, TAREEKH and Concept Atlas.}

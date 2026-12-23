@@ -585,26 +585,6 @@ export const milestones = [
     ]
   },
   {
-    id: 'ch5103-term-paper',
-    sortKey: 2026.15,
-    when: '2026',
-    kind: 'research',
-    title: 'CH5103 Term Paper',
-    org: 'Verification of a WIREs review of uncommon electronic configurations',
-    summary:
-      'Checked a WIREs review of uncommon electronic configurations derivation by derivation, and found a sign error and a citation error.',
-    bullets: [
-      '18 sections of derivations checked with PySCF, SymPy and exact diagonalisation.',
-      'Identities proved in Lean 4.',
-      'Presented as a 134-frame deck and a nearly three-hour narrated video.'
-    ],
-    tags: ['PySCF', 'SymPy', 'Lean 4', 'Electronic Structure'],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/CH5103_Term_Paper' },
-      { label: 'Site', url: 'https://shuvam-banerji-seal.github.io/CH5103_Term_Paper/' }
-    ]
-  },
-  {
     id: 'drone-video-3d',
     sortKey: 2026.25,
     when: '2026',
