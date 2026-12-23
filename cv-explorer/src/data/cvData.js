@@ -503,22 +503,20 @@ export const milestones = [
   {
     id: 'open-curricula',
     sortKey: 2025.95,
-    when: '2025 – 2026',
+    when: '2025',
     kind: 'teaching',
-    title: 'Open Curricula – C, Python and Shaders',
+    title: 'Courses Developed – C and Python',
     org: 'Open-source teaching resources',
     summary:
-      'Three open courses: a 20-module C curriculum, a Python course for beginners, and a GPU shader series with an interactive WebGL editor.',
+      'Two open courses: a 20-module C curriculum and a Python course for beginners.',
     bullets: [
       'C (2025): 20 modules from fundamentals to network programming, machine learning and GUI development with GTK4.',
-      'Python (2025): core concepts through to local LLM deployment, with interactive notebooks, real-world projects and database integration.',
-      'Shaders (2026): 11 progressive lessons on OpenGL and GLSL, the graphics pipeline, an introduction to Vulkan and audio-reactive shaders, with 15+ worked shaders and C/C++ host implementations.'
+      'Python (2025): core concepts through to local LLM deployment, with interactive notebooks, real-world projects and database integration.'
     ],
+    tags: ['C', 'Python', 'Curriculum'],
     links: [
       { label: 'C course', url: 'https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners' },
-      { label: 'Python course', url: 'https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners' },
-      { label: 'Shaders', url: 'https://github.com/Shuvam-Banerji-Seal/shaders-for-beginners' },
-      { label: 'Shaders site', url: 'https://shuvam-banerji-seal.github.io/shaders-for-beginners/' }
+      { label: 'Python course', url: 'https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners' }
     ]
   },
   {
@@ -739,17 +737,22 @@ export const milestones = [
     sortKey: 2026.58,
     when: '2026',
     kind: 'teaching',
-    title: 'DFT Notes and Introduction to Molecular Simulation',
+    title: 'Courses Developed – Thermodynamics, DFT and Molecular Simulation',
     org: 'Open knowledge bases',
     summary:
-      'Two open resources: a density functional theory knowledge base, and a beginner-to-running-simulation molecular dynamics course.',
+      'Three open resources: thermodynamics lectures, a density functional theory knowledge base, and a beginner-to-running-simulation molecular dynamics course.',
     bullets: [
+      'Thermodynamics Notes: 20 interactive lectures after Buchdahl, with worked problems.',
       'DFT Notes: from the many-body Schrödinger problem through Hartree–Fock, the Hohenberg–Kohn theorems, the Kohn–Sham equations and exchange-correlation functionals, each with runnable Python and generated plots, plus a Mermaid-driven knowledge graph of the chapter dependencies.',
       'Introduction to Molecular Simulation (Marp slide deck, concept notes and runnable examples): statistical mechanics and force fields through integrators, thermostats and barostats versus Monte Carlo, NVE/NVT/NPT ensembles, and observables (RDF, MSD, VACF, free energy).',
       'Its reproducible LAMMPS simulations double as the demo trajectories for Molecule3D.'
     ],
     tags: ['DFT', 'Molecular Dynamics', 'LAMMPS'],
     links: [
+      {
+        label: 'Thermodynamics',
+        url: 'https://shuvam-banerji-seal.github.io/buchdahl-thermodynamics-notes/'
+      },
       { label: 'DFT Notes', url: 'https://shuvam-banerji-seal.github.io/DFT-notes/' },
       { label: 'DFT Notes GitHub', url: 'https://github.com/Shuvam-Banerji-Seal/DFT-notes' },
       {
