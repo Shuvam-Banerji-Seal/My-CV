@@ -10,7 +10,8 @@
 \providecommand\cvlevel{9}
 
 \RequirePackage[a4paper,left=16.5mm,right=16.5mm,top=13mm,bottom=15.5mm,footskip=7.5mm]{geometry}
-\RequirePackage{fontspec,xcolor,graphicx,fancyhdr,microtype}
+\RequirePackage{iftex,fontspec,xcolor,graphicx,fancyhdr,microtype}
+\RequirePackage{fontawesome5,simpleicons}
 
 %% ---- Colours (the website's tokens) ----
 \definecolor{ink}{HTML}{0F1B18}
@@ -96,6 +97,14 @@
 \newcommand\score[1]{{\color{ink}\mediumface#1}}
 
 %% ---- Header ----
+%% A logo that reads as a word when the text is copied, parsed or read aloud ("GitHub:"),
+%% and that takes no height, so the lines stay evenly spaced.
+\newcommand\logo[2]{%
+  \ifLuaTeX\pdfextension literal page{/Span <</ActualText (#1:)>> BDC}\fi\smash{#2}%
+  \ifLuaTeX\pdfextension literal page{EMC}\fi}
+\newcommand\brandlogo[1]{\raisebox{-1.1pt}{\simpleicon{#1}}}   % these glyphs sit higher than Font Awesome's
+% \contact{site name}{logo}{text}{url}: one line of the contact block
+\newcommand\contact[4]{\href{#4}{\color{accent}\logo{#1}{#2}}&\href{#4}{\color{accent}\mediumface#3}\\}
 \newcommand\cvheader{%
   \AddToHookNext{shipout/background}{\put(0,-\dimexpr\headerheight+16.5mm\relax){\color{tint}\rule{\paperwidth}{\dimexpr\headerheight+16.5mm\relax}}}%
   \nointerlineskip\hbox to\textwidth{%
@@ -106,7 +115,7 @@
       {\serifface\itshape\fontsize{11.4}{13.8}\selectfont\color{soft}\cvtagline\par}\vskip4pt
       {\textsize\color{graphite}\cvdegree\par}\vss}%
     \hss
-    \vbox to\headerheight{\hsize50mm\raggedleft\fontsize{8.5}{10.7}\selectfont\vss\cvcontact\par\vss}}%
+    \vbox to\headerheight{\vss\hbox{\fontsize{8.5}{10.8}\selectfont\begin{tabular}{@{}c@{\hskip1.7mm}l@{}}\cvcontact\end{tabular}}\vss}}%
   \par\nointerlineskip\vskip\headergap}
 \newlength\headerheight\setlength\headerheight{26mm}
 \newlength\headergap\setlength\headergap{7mm}
