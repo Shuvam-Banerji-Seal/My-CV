@@ -17,10 +17,11 @@ export const profile = {
   degree: 'BS-MS Dual Degree, Fifth Year (Chemistry Major, Computer Science Minor)',
   institution: 'IISER Kolkata',
   interests: [
-    'Electronic structure and molecular simulation (DFT, MD, structure search)',
     'Machine learning for the physical and life sciences, notably RNA structure prediction',
+    'Molecular simulation (MD, structure search)',
     'Information retrieval and RAG',
     'LLM evaluation and AI safety (sycophancy, LLM-as-a-Judge)',
+    'Electronic structure theory (DFT)',
     'Machine-checked mathematics in Lean 4',
     'Information-theoretic structure of biological sequences'
   ],
@@ -170,7 +171,7 @@ export const milestones = [
     org: 'Chemistry Major with Computer Science Minor',
     summary:
       'The BS-MS dual degree at the Indian Institute of Science Education and Research Kolkata, now in its fifth year: where the computational chemistry and the AI/ML strands of this CV converge.',
-    tags: ['CGPA 8.1/10']
+    tags: ['CGPA 8.29/10']
   },
   {
     id: 'reliance-scholar',
